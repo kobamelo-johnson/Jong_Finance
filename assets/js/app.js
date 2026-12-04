@@ -667,44 +667,10 @@ function initMobileMenu() {
   }));
 }
 
-function initCursor() {
-  const finePointer = window.matchMedia("(any-pointer: fine)").matches || window.matchMedia("(hover: hover)").matches;
-  if (!finePointer) return;
-  const ease = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 1 : 0.18;
-  const ring = document.createElement("div");
-  ring.id = "cursorRing";
-  document.body.appendChild(ring);
-  let x = window.innerWidth / 2;
-  let y = window.innerHeight / 2;
-  let tx = x;
-  let ty = y;
-  window.addEventListener("mousemove", e => {
-    tx = e.clientX;
-    ty = e.clientY;
-    ring.classList.add("on");
-  }, { passive: true });
-  (function loop() {
-    x += (tx - x) * ease;
-    y += (ty - y) * ease;
-    ring.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
-    requestAnimationFrame(loop);
-  })();
-  const hoverSel = "a, button, .loan-card, .tier, input, select, label, .stage-dots button";
-  document.addEventListener("mouseover", e => {
-    if (e.target.closest(hoverSel)) ring.classList.add("cursor-hover");
-  });
-  document.addEventListener("mouseout", e => {
-    if (e.target.closest(hoverSel)) ring.classList.remove("cursor-hover");
-  });
-  window.addEventListener("mousedown", () => ring.classList.add("cursor-down"));
-  window.addEventListener("mouseup", () => ring.classList.remove("cursor-down"));
-}
-
 initTheme();
 initNav();
 initMobileMenu();
 initHeroCard();
-initCursor();
 initMotifs();
 renderMarquee();
 initLoansUI();

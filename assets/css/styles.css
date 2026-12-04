@@ -132,39 +132,6 @@ h3 { font-size: 1.25rem; }
 .lines i:nth-child(2) { width: 0.6875rem; background: var(--motif-2); }
 .lines i:nth-child(3) { display: none; }
 
-#cursorRing {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 10000;
-  width: 2rem;
-  height: 2rem;
-  border: 0.09375rem solid var(--cobalt);
-  border-radius: 50%;
-  background: transparent;
-  pointer-events: none;
-  opacity: 0;
-  will-change: transform;
-  transition: width 0.2s ease, height 0.2s ease, border-radius 0.25s ease, rotate 0.25s ease, background 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
-}
-#cursorRing.on { opacity: 0.9; }
-#cursorRing.cursor-hover {
-  width: 3.1rem;
-  height: 3.1rem;
-  border-radius: 32%;
-  rotate: 45deg;
-  background: color-mix(in srgb, var(--cobalt) 14%, transparent);
-  border-color: var(--ink);
-}
-#cursorRing.cursor-down {
-  width: 1.35rem;
-  height: 1.35rem;
-  border-radius: 50%;
-  rotate: 0deg;
-  background: color-mix(in srgb, var(--ink) 28%, transparent);
-}
-@media (pointer: coarse) { #cursorRing { display: none; } }
-
 .film-grain {
   position: fixed;
   inset: 0;
@@ -319,7 +286,35 @@ section[id], div[id="calculator"], footer[id] { scroll-margin-top: 6rem; }
   letter-spacing: 0.01em;
 }
 .btn:hover { transform: translateY(-0.125rem); }
-.btn:active { transform: translateY(0); }
+.btn:active { transform: translateY(0) scale(0.96); }
+
+.btn, .btn-apply, .btn-navy, .btn-white, .btn-apply-lg {
+  position: relative;
+  overflow: hidden;
+}
+.btn::after, .btn-apply::after, .btn-navy::after, .btn-white::after, .btn-apply-lg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(105deg, transparent 42%, rgba(255, 255, 255, 0.45) 50%, transparent 58%);
+  transform: translateX(-130%);
+  transition: transform 0.55s ease;
+  pointer-events: none;
+}
+.btn:hover::after, .btn-apply:hover::after, .btn-navy:hover::after, .btn-white:hover::after, .btn-apply-lg:hover::after {
+  transform: translateX(130%);
+}
+.btn:hover, .btn-apply:hover, .btn-navy:hover, .btn-white:hover, .btn-apply-lg:hover {
+  box-shadow: 0 0 0 0.1875rem color-mix(in srgb, var(--cobalt) 32%, transparent), 0 0.75rem 1.75rem rgba(33, 49, 130, 0.28);
+}
+.btn:active, .btn-apply:active, .btn-navy:active, .btn-white:active, .btn-apply-lg:active {
+  transform: scale(0.96);
+}
+.car-btn:hover, .tier:hover, .chat-quick button:hover, .theme-toggle:hover {
+  box-shadow: 0 0 0 0.1875rem color-mix(in srgb, var(--cobalt) 32%, transparent), var(--shadow);
+}
+.stage-dots button:hover { transform: scale(1.35); }
 
 .btn-primary { background: var(--cta); color: #fff; box-shadow: 0 0.625rem 1.5rem rgba(33, 49, 130, 0.24); }
 .btn-primary:hover { background: var(--cta-hover); box-shadow: 0 0.75rem 1.75rem rgba(33, 49, 130, 0.3); }
