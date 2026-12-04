@@ -83,6 +83,14 @@ const APPROVALS = [
 
 const MARQUEE_TERMS = ["Right Loans", "Cheap Rates", "Everytime", "RatePromise", "ClearCost Summary", "One-Third Rule", "Jong Care Cover", "Everytime Repayment Plan", "Dumela Welcome", "The Jong Way"];
 
+const LOAN_ACCENTS = {
+  sos: "#c4552d",
+  nala: "#282e7f",
+  foundation: "#2e7d5b",
+  letamo: "#b8860b",
+  golden: "#7a5fa0"
+};
+
 const IMAGES = {
   sos: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=60",
   nala: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=60",
@@ -101,12 +109,19 @@ function setWhatsappLinks() {
   });
 }
 
+const LOAN_KEYS = Object.keys(PRODUCTS);
+let activeLoan = 1;
+
 function renderLoans() {
   const track = document.getElementById("loanGrid");
-  Object.entries(PRODUCTS).forEach(([key, p]) => {
+  LOAN_KEYS.forEach((key, i) => {
+    const p = PRODUCTS[key];
     const card = document.createElement("article");
     card.className = "loan-card";
+    card.dataset.key = key;
+    card.style.setProperty("--loan-accent", LOAN_ACCENTS[key]);
     card.innerHTML = `
+      <div class="loan-img"><img src="${IMAGES[key]}" alt="" loading="lazy" onerror="this.remove()"></div>
       <div class="loan-body">
         <span class="loan-icon">${ICONS[key] || ""}</span>
         <span class="loan-tag">${p.tag}</span>
@@ -119,11 +134,52 @@ function renderLoans() {
         </dl>
         <button class="btn btn-ghost" type="button" data-details="${key}">View details</button>
       </div>`;
+    card.addEventListener("click", e => {
+      if (e.target.closest("[data-details]")) return;
+      if (i !== activeLoan) goToLoan(i);
+    });
     track.appendChild(card);
   });
   track.querySelectorAll("[data-details]").forEach(btn => {
-    btn.addEventListener("click", () => openLoanModal(btn.dataset.details));
+    btn.addEventListener("click", e => {
+      e.stopPropagation();
+      openLoanModal(btn.dataset.details);
+    });
   });
+
+  const dots = document.getElementById("loanDots");
+  LOAN_KEYS.forEach((key, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("aria-label", PRODUCTS[key].name);
+    b.addEventListener("click", () => goToLoan(i));
+    dots.appendChild(b);
+  });
+}
+
+function goToLoan(i) {
+  activeLoan = (i + LOAN_KEYS.length) % LOAN_KEYS.length;
+  const track = document.getElementById("loanGrid");
+  const cards = track.querySelectorAll(".loan-card");
+  cards.forEach((c, idx) => c.classList.toggle("active", idx === activeLoan));
+  document.querySelectorAll("#loanDots button").forEach((d, idx) => d.classList.toggle("active", idx === activeLoan));
+
+  const carousel = track.parentElement;
+  const card = cards[activeLoan];
+  const offset = card.offsetLeft + card.offsetWidth / 2 - carousel.clientWidth / 2;
+  track.style.transform = `translateX(${-offset}px)`;
+
+  const p = PRODUCTS[LOAN_KEYS[activeLoan]];
+  const title = document.getElementById("loanSectionTitle");
+  const sub = document.getElementById("loanSectionSub");
+  title.classList.add("fade");
+  sub.classList.add("fade");
+  setTimeout(() => {
+    title.textContent = p.name;
+    sub.textContent = p.origin + " — " + p.tag.toLowerCase() + " · " + fmtP.format(p.min) + " to " + fmtP.format(p.max);
+    title.classList.remove("fade");
+    sub.classList.remove("fade");
+  }, 220);
 }
 
 function openLoanModal(key) {
@@ -158,18 +214,42 @@ function closeLoanModal() {
 }
 
 function initLoansUI() {
-  const track = document.getElementById("loanGrid");
-  document.getElementById("carPrev").addEventListener("click", () => track.scrollBy({ left: -320, behavior: "smooth" }));
-  document.getElementById("carNext").addEventListener("click", () => track.scrollBy({ left: 320, behavior: "smooth" }));
-  const viewAll = document.getElementById("viewAllBtn");
-  viewAll.addEventListener("click", () => {
-    const all = track.classList.toggle("loans-all");
-    track.parentElement.classList.toggle("loans-all", all);
-    viewAll.textContent = all ? "Show less" : "View all";
-  });
+  document.getElementById("carPrev").addEventListener("click", () => goToLoan(activeLoan - 1));
+  document.getElementById("carNext").addEventListener("click", () => goToLoan(activeLoan + 1));
   document.getElementById("modalClose").addEventListener("click", closeLoanModal);
   document.getElementById("modalBackdrop").addEventListener("click", closeLoanModal);
   document.addEventListener("keydown", e => { if (e.key === "Escape") closeLoanModal(); });
+  window.addEventListener("resize", () => goToLoan(activeLoan));
+  goToLoan(activeLoan);
+}
+
+function initQuickEstimate() {
+  const slider = document.getElementById("quickAmount");
+  const out = document.getElementById("quickAmountOut");
+  const monthly = document.getElementById("quickMonthly");
+  const p = PRODUCTS.nala;
+  const rate = (p.rates.silver[0] + p.rates.silver[1]) / 2 / 100 / 12;
+  const n = 36;
+  function update() {
+    const a = Number(slider.value);
+    out.textContent = fmtP.format(a);
+    monthly.textContent = fmtP.format(a * rate / (1 - Math.pow(1 + rate, -n)));
+  }
+  slider.addEventListener("input", update);
+  update();
+}
+
+function initHeroTilt() {
+  const stage = document.getElementById("heroStage");
+  const visual = document.getElementById("heroVisual");
+  if (!stage || !visual || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  stage.addEventListener("mousemove", e => {
+    const r = stage.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    visual.style.transform = `perspective(900px) rotateY(${x * 5}deg) rotateX(${-y * 5}deg)`;
+  });
+  stage.addEventListener("mouseleave", () => { visual.style.transform = ""; });
 }
 
 function renderSteps() {
@@ -490,8 +570,9 @@ function initMotifs() {
 initTheme();
 initMotifs();
 renderMarquee();
-initApproveCycler();
 initLoansUI();
+initQuickEstimate();
+initHeroTilt();
 initMotion();
 initCalculator();
 initChat();

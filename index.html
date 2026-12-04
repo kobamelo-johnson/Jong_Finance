@@ -66,24 +66,24 @@ try {
       <p class="hero-note">RatePromise · One-Third Rule · Free Jong Care Cover above P10,000</p>
     </div>
 
-    <div class="hero-stage">
-      <span class="corner c-tl" aria-hidden="true"></span>
-      <span class="corner c-tr" aria-hidden="true"></span>
-      <span class="corner c-bl" aria-hidden="true"></span>
-      <span class="corner c-br" aria-hidden="true"></span>
-      <div class="hero-visual">
+    <div class="hero-stage" id="heroStage">
+      <span class="corner-arc c-tl" aria-hidden="true"></span>
+      <span class="corner-arc c-tr" aria-hidden="true"></span>
+      <span class="corner-arc c-bl" aria-hidden="true"></span>
+      <span class="corner-arc c-br" aria-hidden="true"></span>
+      <div class="hero-visual" id="heroVisual">
         <img src="https://images.unsplash.com/photo-1591005383716-6f55494025f8?auto=format&fit=crop&w=1400&q=70" alt="Aerial view of the Gaborone central business district, Botswana" onerror="this.onerror=null;this.src='assets/img/signboard.png'">
         <div class="visual-scrim"></div>
         <span class="visual-badge"><span class="approve-dot"></span>Gaborone CBD · Botswana</span>
       </div>
-      <div class="approve-card" id="approveCard" aria-hidden="true">
-        <div class="approve-head"><span class="approve-dot"></span><span id="approveTitle">Loan approved</span></div>
-        <strong id="approveAmount">P15,000</strong>
-        <span class="approve-sub" id="approveSub">SOS Loan · in your account within 24h</span>
+      <div class="quick-card">
+        <div class="quick-head"><span>Quick estimate</span><span class="quick-live">live</span></div>
+        <label class="quick-amount"><output id="quickAmountOut">P50,000</output>
+          <input type="range" id="quickAmount" min="2500" max="400000" step="500" value="50000">
+        </label>
+        <div class="quick-result"><span>Nala Loan · 36 mo · Silver</span><strong id="quickMonthly">—</strong></div>
+        <a href="#calculator" class="quick-link">Open full calculator →</a>
       </div>
-      <span class="chip chip-a">RatePromise</span>
-      <span class="chip chip-b">ClearCost</span>
-      <span class="chip chip-c">One-Third Rule</span>
     </div>
   </div>
 
@@ -155,18 +155,20 @@ try {
     <div class="section-head">
       <div>
         <p class="eyebrow">01 — The product family</p>
-        <h2>Five loans, each with its own name and its own job</h2>
+        <h2 id="loanSectionTitle">Five loans, each with its own job</h2>
+        <p class="loan-section-sub" id="loanSectionSub">Tap a card on the side to switch — or use the arrows.</p>
       </div>
       <div class="head-side">
-        <p class="section-lede">We never sell you the wrong product. Pick the loan that fits the need — if it doesn't fit, we say so and show you what does.</p>
         <div class="head-tools">
-          <button class="car-btn" id="carPrev" type="button" aria-label="Scroll loans left">‹</button>
-          <button class="car-btn" id="carNext" type="button" aria-label="Scroll loans right">›</button>
-          <button class="btn btn-ghost" id="viewAllBtn" type="button">View all</button>
+          <button class="car-btn" id="carPrev" type="button" aria-label="Previous loan">‹</button>
+          <button class="car-btn" id="carNext" type="button" aria-label="Next loan">›</button>
         </div>
       </div>
     </div>
-    <div class="loan-track" id="loanGrid"></div>
+    <div class="stage-carousel">
+      <div class="stage-track" id="loanGrid"></div>
+    </div>
+    <div class="stage-dots" id="loanDots"></div>
   </div>
 </section>
 

@@ -152,27 +152,44 @@ section[id], div[id="calculator"] { scroll-margin-top: 5.5rem; }
 }
 .car-btn:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
 
-.corner { position: absolute; width: 2.75rem; height: 2.75rem; pointer-events: none; z-index: 3; }
-.corner::before {
-  content: "";
+.corner-arc {
   position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to bottom,
-    var(--motif-1) 0, var(--motif-1) 0.3125rem,
-    transparent 0.3125rem, transparent 0.625rem,
-    var(--motif-2) 0.625rem, var(--motif-2) 0.9375rem,
-    transparent 0.9375rem, transparent 1.25rem,
-    var(--motif-3) 1.25rem, var(--motif-3) 1.5625rem
-  );
-  background-size: 100% 100%, 72% 100%, 44% 100%;
-  background-repeat: no-repeat;
-  transform: skewX(-28deg);
+  width: 2.5rem;
+  height: 2.5rem;
+  pointer-events: none;
+  z-index: 3;
+  border: 0.3125rem solid var(--ink);
+  border-radius: 50%;
 }
-.c-tl { top: -1rem; left: -1rem; }
-.c-tr { top: -1rem; right: -1rem; transform: rotate(90deg); }
-.c-br { bottom: -1rem; right: -1rem; transform: rotate(180deg); }
-.c-bl { bottom: -1rem; left: -1rem; transform: rotate(270deg); }
+:root[data-theme="dark"] .corner-arc { border-color: var(--motif-3); }
+.c-tl { top: -0.9rem; left: -0.9rem; border-right-color: transparent; border-bottom-color: transparent; }
+.c-tr { top: -0.9rem; right: -0.9rem; border-left-color: transparent; border-bottom-color: transparent; }
+.c-br { bottom: -0.9rem; right: -0.9rem; border-left-color: transparent; border-top-color: transparent; }
+.c-bl { bottom: -0.9rem; left: -0.9rem; border-right-color: transparent; border-top-color: transparent; }
+
+.quick-card {
+  position: absolute;
+  left: -1.5rem;
+  bottom: 2.5rem;
+  width: 16.5rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  padding: 1rem 1.25rem;
+  box-shadow: var(--shadow-lg);
+  animation: floaty 7s ease-in-out infinite;
+}
+.quick-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.75rem; }
+.quick-live { color: #2e9e63; font-weight: 700; display: inline-flex; align-items: center; gap: 0.375rem; }
+.quick-live::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #2e9e63; box-shadow: 0 0 0.5rem #2e9e63; }
+.quick-amount { display: grid; gap: 0.375rem; font-weight: 700; color: var(--heading); font-size: 0.9375rem; }
+.quick-result { display: flex; justify-content: space-between; align-items: baseline; margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--line); }
+.quick-result span { font-size: 0.75rem; color: var(--muted); }
+.quick-result strong { font-family: var(--font-display); font-size: 1.5rem; color: var(--heading); }
+.quick-link { display: inline-block; margin-top: 0.625rem; font-size: 0.8125rem; font-weight: 600; color: var(--ink); text-decoration: none; }
+:root[data-theme="dark"] .quick-link { color: var(--motif-3); }
+.quick-link:hover { text-decoration: underline; }
+.hero-visual { will-change: transform; }
 
 .btn {
   display: inline-flex;
@@ -531,21 +548,31 @@ input[type="range"] { width: 100%; accent-color: var(--motif-2); cursor: pointer
 .strip-item strong { display: block; font-family: var(--font-display); font-size: 2.25rem; color: var(--heading); }
 .strip-item span { font-size: 0.875rem; color: var(--muted); }
 
-.loan-track {
+.loan-section-sub { color: var(--muted); font-size: 0.9375rem; margin-top: 0.5rem; transition: opacity 0.25s ease; }
+.loan-section-sub.fade, #loanSectionTitle.fade { opacity: 0; }
+#loanSectionTitle { transition: opacity 0.25s ease; }
+
+.stage-carousel { overflow: hidden; padding: 1.5rem 0; }
+.stage-track {
   display: flex;
   gap: 1.5rem;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  padding: 0.5rem 0.25rem 1.25rem;
-  scrollbar-width: thin;
-  scrollbar-color: var(--motif-2) transparent;
+  transition: transform 0.55s cubic-bezier(0.22, 0.8, 0.24, 1);
+  will-change: transform;
 }
-.loans-all .loan-track {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-  overflow: visible;
+.stage-dots { display: flex; justify-content: center; gap: 0.625rem; margin-top: 1.5rem; }
+.stage-dots button {
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 999px;
+  border: 0;
+  background: var(--line);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  padding: 0;
 }
-.loans-all .loan-track .loan-card { max-width: none; }
+.stage-dots button.active { width: 1.75rem; background: var(--ink); }
+:root[data-theme="dark"] .stage-dots button.active { background: var(--motif-3); }
+
 .loan-card {
   background: var(--surface);
   border: 1px solid var(--line);
@@ -553,15 +580,29 @@ input[type="range"] { width: 100%; accent-color: var(--motif-2); cursor: pointer
   box-shadow: var(--shadow);
   display: flex;
   flex-direction: column;
-  gap: 0.875rem;
-  padding: 1.5rem;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.3s ease;
+  gap: 1rem;
+  padding: 0 0 1.5rem;
+  transition: transform 0.45s ease, box-shadow 0.3s ease, background 0.3s ease, opacity 0.45s ease;
   position: relative;
   overflow: hidden;
-  flex: 0 0 17.5rem;
-  max-width: 17.5rem;
-  scroll-snap-align: start;
+  flex: 0 0 min(26rem, 82vw);
+  max-width: min(26rem, 82vw);
+  opacity: 0.45;
+  transform: scale(0.88);
+  cursor: pointer;
 }
+.loan-card.active { opacity: 1; transform: scale(1); box-shadow: var(--shadow-lg); cursor: default; }
+.loan-card .loan-img { height: 10rem; position: relative; }
+.loan-card .loan-img::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 40%, var(--loan-accent, var(--ink)) 160%);
+  opacity: 0.35;
+}
+.loan-card .loan-icon { background: color-mix(in srgb, var(--loan-accent, var(--ink)) 12%, transparent); color: var(--loan-accent, var(--ink)); }
+.loan-card .loan-tag { background: color-mix(in srgb, var(--loan-accent, var(--ink)) 12%, transparent); color: var(--loan-accent, var(--ink)); }
+.loan-card::before { background: linear-gradient(90deg, var(--loan-accent, var(--ink)), transparent 70%); }
 .loan-card::before {
   content: "";
   position: absolute;
@@ -577,8 +618,9 @@ input[type="range"] { width: 100%; accent-color: var(--motif-2); cursor: pointer
 }
 .loan-card:hover { transform: translateY(-0.375rem); box-shadow: var(--card-hover-shadow); }
 .loan-card:hover::before { transform: scaleX(1); }
-.loan-body { display: flex; flex-direction: column; gap: 0.875rem; flex: 1; }
+.loan-body { display: flex; flex-direction: column; gap: 0.875rem; flex: 1; padding: 0 1.5rem; }
 .loan-card p { display: none; }
+.loan-card .btn { margin: 0 1.5rem; }
 
 .loan-modal { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 1.5rem; }
 .loan-modal[hidden] { display: none; }
@@ -896,11 +938,10 @@ input[type="range"] { width: 100%; accent-color: var(--motif-2); cursor: pointer
   .nav-links { display: none; }
   .hero-lines { display: none; }
   .hero-visual { aspect-ratio: 16 / 10; max-width: 34rem; margin-inline: auto; width: 100%; }
-  .corner { width: 2rem; height: 2rem; }
+  .corner-arc { width: 1.75rem; height: 1.75rem; border-width: 0.25rem; }
   .c-tl, .c-bl { left: -0.5rem; }
   .c-tr, .c-br { right: -0.5rem; }
-  .approve-card { left: 0.5rem; }
-  .chip-b { right: 0; }
+  .quick-card { left: 0.5rem; }
 }
 
 @media (max-width: 40rem) {
@@ -912,15 +953,10 @@ input[type="range"] { width: 100%; accent-color: var(--motif-2); cursor: pointer
   .calculator { padding: 1.5rem; }
   .calc-monthly strong { font-size: 1.875rem; }
   .hero-visual { aspect-ratio: 4 / 3; }
-  .corner { display: none; }
-  .approve-card { left: 0; right: 0; margin-inline: auto; width: fit-content; bottom: 1rem; }
-  .chip-a { right: 0.25rem; }
-  .chip-c { right: 1rem; }
+  .corner-arc { display: none; }
+  .quick-card { left: 0; right: 0; margin-inline: auto; width: min(16.5rem, 100%); bottom: 1rem; }
   .strip-grid { grid-template-columns: 1fr 1fr; gap: 1rem; }
   .strip-item strong { font-size: 1.75rem; }
-  .loan-track { gap: 1rem; }
-  .loan-track .loan-card { flex-basis: 15.5rem; max-width: 15.5rem; }
-  .loans-all .loan-track { grid-template-columns: 1fr; }
   .steps { grid-template-columns: 1fr; }
   .apply-panel { padding: 2.5rem 1.75rem; }
   .apply-actions .btn { width: 100%; justify-content: center; }
