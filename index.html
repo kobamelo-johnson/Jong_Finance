@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jong Finance — Right Loans. Cheap Rates. Everytime.</title>
+<meta name="description" content="Jong Finance is a Botswana-based responsible lender serving formally employed workers, pensioners, and small business owners. Right loans, cheap rates, everytime.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="icon" type="image/png" href="assets/img/logo-icon.png">
+</head>
+<body>
+
+<header class="nav" id="top">
+  <div class="container nav-inner">
+    <a class="brand" href="#top" aria-label="Jong Finance home">
+      <img src="assets/img/logo-icon.png" alt="" class="brand-mark">
+      <span class="brand-word">JONG&nbsp;FINANCE</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#loans">Loans</a>
+      <a href="#calculator">Calculator</a>
+      <a href="#jongway">The Jong Way</a>
+      <a href="#costs">ClearCost</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-whatsapp nav-cta" id="navWhatsapp" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91A9.85 9.85 0 0 0 12.04 2zm5.79 14.02c-.24.68-1.4 1.3-1.93 1.35-.52.05-1.01.24-3.4-.71-2.86-1.13-4.68-4.06-4.82-4.25-.14-.19-1.15-1.53-1.15-2.92 0-1.39.73-2.07.99-2.35.24-.28.52-.35.7-.35h.5c.16 0 .38-.06.59.45.22.52.73 1.8.8 1.93.07.14.11.3.02.48-.09.19-.14.3-.28.47-.14.16-.3.36-.43.48-.14.14-.29.29-.12.57.16.28.73 1.2 1.56 1.95 1.07.96 1.98 1.26 2.26 1.4.28.14.45.12.61-.07.17-.19.7-.81.88-1.09.19-.28.38-.23.64-.14.26.09 1.65.78 1.93.92.28.14.47.21.53.33.07.12.07.69-.17 1.37z"/></svg>
+      Apply on WhatsApp
+    </a>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">Dumela. Welcome to Jong Finance.</p>
+      <h1>Right Loans.<br>Cheap Rates.<br><span class="accent">Everytime.</span></h1>
+      <p class="lede">Botswana's responsible lender for formally employed workers, pensioners, and small business owners. See the whole cost in one box before you sign — that's the ClearCost promise.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#calculator">Estimate my repayment</a>
+        <a class="btn btn-whatsapp" id="heroWhatsapp" href="#" target="_blank" rel="noopener">Chat with Dumela on WhatsApp</a>
+      </div>
+      <ul class="hero-trust">
+        <li><strong>RatePromise</strong> — your quoted APR never rises after approval</li>
+        <li><strong>One-Third Rule</strong> — no instalment above ⅓ of your net income</li>
+        <li><strong>Jong Care Cover</strong> — free credit life cover on loans above P10,000</li>
+      </ul>
+    </div>
+
+    <div class="hero-card" id="calculator">
+      <div class="card calculator">
+        <div class="card-head">
+          <h2>Loan calculator</h2>
+          <p>Slide, pick, and see the whole story in Pula.</p>
+        </div>
+        <div class="field">
+          <label for="product">Loan product</label>
+          <select id="product"></select>
+        </div>
+        <div class="field">
+          <label for="tier">Your Jong Score tier</label>
+          <div class="tier-picker" role="radiogroup" aria-label="Jong Score tier">
+            <button type="button" class="tier" data-tier="gold">Gold</button>
+            <button type="button" class="tier active" data-tier="silver">Silver</button>
+            <button type="button" class="tier" data-tier="bronze">Bronze</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="amount">Amount <output id="amountOut" for="amount"></output></label>
+          <input type="range" id="amount" min="1000" max="500000" step="500" value="50000">
+        </div>
+        <div class="field">
+          <label for="term">Term <output id="termOut" for="term"></output></label>
+          <input type="range" id="term" min="1" max="120" step="1" value="36">
+        </div>
+        <div class="field">
+          <label for="income">Net monthly income (for the One-Third Rule check)</label>
+          <input type="number" id="income" min="0" step="100" placeholder="e.g. 8000">
+        </div>
+        <div class="calc-result" id="calcResult">
+          <div class="calc-monthly"><span>Estimated monthly repayment</span><strong id="monthlyOut">—</strong></div>
+          <dl class="calc-breakdown">
+            <div><dt>Rate applied</dt><dd id="rateOut">—</dd></div>
+            <div><dt>Total interest</dt><dd id="interestOut">—</dd></div>
+            <div><dt>Total repayable</dt><dd id="totalOut">—</dd></div>
+          </dl>
+          <p class="calc-note" id="affordNote"></p>
+        </div>
+        <a class="btn btn-primary btn-block" id="calcWhatsapp" href="#" target="_blank" rel="noopener">Start this application on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="strip">
+  <div class="container strip-grid">
+    <div class="strip-item"><strong>24h</strong><span>disbursement on SOS loans</span></div>
+    <div class="strip-item"><strong>2h</strong><span>typical SOS decision time</span></div>
+    <div class="strip-item"><strong>P45/mo</strong><span>service fee — that's all</span></div>
+    <div class="strip-item"><strong>Free</strong><span>early settlement, always</span></div>
+  </div>
+</section>
+
+<section class="section" id="loans">
+  <div class="container">
+    <p class="eyebrow">The product family</p>
+    <h2>Five loans, each with its own name and its own job</h2>
+    <p class="section-lede">We never sell you the wrong product. Pick the loan that fits the need — if it doesn't fit, we say so and show you what does.</p>
+    <div class="loan-grid" id="loanGrid"></div>
+  </div>
+</section>
+
+<section class="section section-tint" id="jongway">
+  <div class="container">
+    <p class="eyebrow">The Jong Way</p>
+    <h2>From Dumela to Pula in your account, in six steps</h2>
+    <ol class="steps" id="stepsGrid"></ol>
+    <div class="docs-card">
+      <h3>What to bring</h3>
+      <p>Every application: valid <strong>Omang</strong> and bank account details. SOS adds 1 payslip. Nala adds 3 payslips, a 3-month statement, and employer confirmation. Foundation adds 6 payslips, a 6-month statement, and a build plan or quotation. Letamo needs your trading licence and 6-month business statement. Golden Years needs your pension award letter and 3 months of pension deposits.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="score">
+  <div class="container score-grid">
+    <div>
+      <p class="eyebrow">Jong Score</p>
+      <h2>Better score, cheaper rate. Everytime.</h2>
+      <p class="section-lede">Your Jong Score is built from your credit bureau history, your repayment record with us, income stability, debt-to-income, and employment tenure. It's reviewed every 6 months, and you upgrade automatically after 12 clean months.</p>
+      <a class="btn btn-primary" id="scoreWhatsapp" href="#" target="_blank" rel="noopener">Check what rate I qualify for</a>
+    </div>
+    <div class="card rate-card">
+      <h3>Rate card by tier</h3>
+      <table class="rate-table" id="rateTable"></table>
+      <p class="calc-note">RatePromise: the APR in your quote is final — it never rises after approval.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section-tint" id="costs">
+  <div class="container">
+    <p class="eyebrow">ClearCost standard</p>
+    <h2>Every fee, in plain language, before you sign</h2>
+    <div class="card fee-card">
+      <table class="fee-table">
+        <thead><tr><th>Fee</th><th>Amount</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Initiation fee</td><td>2.5% of principal, max P5,000</td><td>Financed into the loan; waived on SOS</td></tr>
+          <tr><td>Monthly service fee</td><td>P45</td><td>Statements, debit orders, account servicing</td></tr>
+          <tr><td>Early settlement</td><td>Free</td><td>No penalty, ever; SOS rebates unused interest pro-rata</td></tr>
+          <tr><td>Late payment</td><td>2% of missed instalment, capped at P200</td><td>First late instalment per year waived on request</td></tr>
+          <tr><td>Debit order reversal</td><td>P50</td><td>Bank charge passed on at cost</td></tr>
+          <tr><td>Settlement / verification letters</td><td>Free</td><td>Always</td></tr>
+          <tr><td>Jong Care Cover</td><td>Free above P10,000</td><td>Credit life insurance paid by Jong, not you</td></tr>
+        </tbody>
+      </table>
+      <p class="calc-note">Every quote includes a ClearCost Summary: total interest, total fees, total repayable, and your monthly instalment — in one box.</p>
+    </div>
+    <div class="care-grid">
+      <div class="card care-card">
+        <h3>Jong Care Cover</h3>
+        <ul>
+          <li><strong>Death:</strong> balance settled up to P300,000 + P15,000 funeral benefit</li>
+          <li><strong>Permanent disability:</strong> balance settled up to P300,000</li>
+          <li><strong>Dread disease:</strong> balance settled up to P300,000</li>
+          <li><strong>Retrenchment:</strong> up to 3 instalments covered while you find your feet</li>
+        </ul>
+      </div>
+      <div class="card care-card">
+        <h3>Hardship, planned for</h3>
+        <ul>
+          <li><strong>Payment holiday:</strong> up to 2 months, once per loan, after 12 clean instalments</li>
+          <li><strong>Term extension:</strong> up to +24 months, once per loan, with a fresh affordability check</li>
+          <li><strong>Downgrade protection:</strong> a hardship restructure never worsens your Jong Score</li>
+          <li><strong>Debt counselling:</strong> free referral to an NBFIRA-recognised counsellor</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="apply">
+  <div class="container apply-panel">
+    <div>
+      <p class="eyebrow">Dumela Welcome</p>
+      <h2>Apply in ten minutes — on WhatsApp, in a branch, or with a field agent</h2>
+      <p class="section-lede">Dumela, our chatbot, runs the same application on WhatsApp as on this site. One form. A soft Jong Score check that never affects your bureau score. A quote with the whole cost in one box.</p>
+    </div>
+    <div class="apply-actions">
+      <a class="btn btn-whatsapp btn-lg" id="applyWhatsapp" href="#" target="_blank" rel="noopener">Chat with Dumela on WhatsApp</a>
+      <button class="btn btn-ghost btn-lg" id="openChatBtn" type="button">Try the chat here first</button>
+    </div>
+  </div>
+</section>
+
+<section class="section section-tint" id="faq">
+  <div class="container">
+    <p class="eyebrow">Straight answers</p>
+    <h2>Questions we hear every week</h2>
+    <div class="faq-list" id="faqList"></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <img src="assets/img/logo-icon.png" alt="" class="brand-mark">
+      <span class="brand-word">JONG&nbsp;FINANCE</span>
+      <p class="tagline">Right Loans. Cheap Rates. Everytime.</p>
+    </div>
+    <div>
+      <h4>Loans</h4>
+      <ul>
+        <li><a href="#loans">SOS Loan</a></li>
+        <li><a href="#loans">Nala Loan</a></li>
+        <li><a href="#loans">Foundation Loan</a></li>
+        <li><a href="#loans">Letamo Loan</a></li>
+        <li><a href="#loans">Golden Years Loan</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#jongway">The Jong Way</a></li>
+        <li><a href="#costs">ClearCost fees</a></li>
+        <li><a href="#score">Jong Score</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Apply</h4>
+      <ul>
+        <li><a id="footerWhatsapp" href="#" target="_blank" rel="noopener">WhatsApp chatbot</a></li>
+        <li><a href="#calculator">Loan calculator</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-legal">
+    <p>Jong Finance operates within Botswana's Consumer Protection Act interest-rate caps and NBFIRA regulations. APRs disclosed on every quote per the Credit Information Act. Affordability assessed under the One-Third Rule. Data handled per the Botswana Data Protection Act 2024.</p>
+  </div>
+</footer>
+
+<button class="chat-fab" id="chatFab" type="button" aria-label="Open Dumela chat">
+  <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.02 2 10.96c0 2.6 1.3 4.94 3.36 6.54-.14 1.02-.6 2.4-1.36 3.5 1.9-.2 3.6-.9 4.8-1.7 1.02.28 2.1.44 3.2.44 5.52 0 10-4.02 10-8.96S17.52 2 12 2z"/></svg>
+  <span class="chat-fab-dot"></span>
+</button>
+
+<div class="chat-panel" id="chatPanel" role="dialog" aria-label="Dumela chatbot" hidden>
+  <div class="chat-head">
+    <img src="assets/img/logo-icon.png" alt="" class="chat-avatar">
+    <div>
+      <strong>Dumela</strong>
+      <span class="chat-status">Jong Finance chatbot · online</span>
+    </div>
+    <button class="chat-close" id="chatClose" type="button" aria-label="Close chat">×</button>
+  </div>
+  <div class="chat-body" id="chatBody"></div>
+  <div class="chat-quick" id="chatQuick"></div>
+  <form class="chat-input" id="chatForm">
+    <input type="text" id="chatText" placeholder="Type a message…" autocomplete="off">
+    <button type="submit" aria-label="Send">➤</button>
+  </form>
+</div>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>

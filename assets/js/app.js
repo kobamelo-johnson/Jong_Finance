@@ -1,0 +1,334 @@
+const WHATSAPP_NUMBER = "267710000000";
+const WHATSAPP_URL = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent("Dumela! I'd like to apply for a loan with Jong Finance.");
+
+const PRODUCTS = {
+  sos: {
+    name: "SOS Loan",
+    origin: "English — when life can't wait",
+    tag: "Emergency",
+    min: 1000, max: 60000, minTerm: 1, maxTerm: 60, termUnit: "months", termMaxCap: 6,
+    flat: true,
+    blurb: "Medical, funeral, burst geyser, rent gap. Same-day decision, usually within 2 working hours, and money in your account within 24 hours. No initiation fee — the flat rate is the whole cost, plus the P45 monthly service fee.",
+    rates: { gold: [3.75, 3.75], silver: [4.25, 4.25], bronze: [4.75, 5.25] }
+  },
+  nala: {
+    name: "Nala Loan",
+    origin: "Setswana: abundance",
+    tag: "Flagship",
+    min: 2500, max: 400000, minTerm: 6, maxTerm: 84,
+    blurb: "School fees, consolidation, weddings, vehicles — any planned life goal. Published APR, RatePromise on your quote, free Jong Care Cover above P10,000, and a Top-Up Bridge after 6 clean repayments.",
+    rates: { gold: [9.75, 13.5], silver: [14, 18.5], bronze: [19, 24] }
+  },
+  foundation: {
+    name: "Foundation Loan",
+    origin: "English — brick by brick",
+    tag: "Home",
+    min: 20000, max: 500000, minTerm: 12, maxTerm: 120,
+    blurb: "Build, extend, renovate, or buy a home when a bank mortgage won't. Lowest rates in the family. Construction is paid in staged tranches verified by a Jong field agent — you only pay interest on money actually drawn.",
+    rates: { gold: [8.5, 12], silver: [12.5, 16], bronze: [16.5, 20] }
+  },
+  letamo: {
+    name: "Letamo Loan",
+    origin: "Setswana: a herd of cattle — the old measure of wealth",
+    tag: "Business",
+    min: 5000, max: 250000, minTerm: 6, maxTerm: 48,
+    blurb: "Stock, equipment, livestock, working capital for traders, farmers, and manufacturers. Seasonal repayment plans for farmers, supplier-direct disbursement for equipment, and a free cash-flow review at every renewal.",
+    rates: { gold: [12, 15], silver: [15, 19], bronze: [19, 24] }
+  },
+  golden: {
+    name: "Golden Years Loan",
+    origin: "English — you earned it",
+    tag: "Pensioners",
+    min: 2000, max: 200000, minTerm: 12, maxTerm: 60,
+    blurb: "Credit repaid comfortably from monthly pension income. No guarantor, free Jong Care Cover, pension deduction available, and the age-75 rule means no pensioner is ever left with debt in later life.",
+    rates: { gold: [10.5, 14], silver: [14, 19], bronze: [19, 24] }
+  }
+};
+
+const STEPS = [
+  ["Dumela Welcome", "Apply in a branch, on WhatsApp, or with a field agent. Ten minutes, one form."],
+  ["Right-Loan Match", "We check the product fits your need and budget. If it doesn't fit, we tell you and show you what does."],
+  ["Jong Score check", "Soft credit bureau check plus affordability assessment. Free, and it never affects your bureau score."],
+  ["Quote and ClearCost Summary", "The whole cost in one box — total interest, fees, total repayable, monthly instalment — with your RatePromise APR."],
+  ["Approval and signing", "Digital or in-branch signature. Spousal consent required if married in community of property."],
+  ["Pula in your account", "Disbursed on the product's timeline, with your Everytime Repayment Plan set to your pay day."]
+];
+
+const FAQS = [
+  ["How fast can I get money?", "SOS loans are decided the same day, usually within 2 working hours, and disbursed within 24 hours of approval. Nala loans are decided and disbursed within 48 hours."],
+  ["What does a loan really cost?", "Every quote includes a ClearCost Summary: total interest, total fees, total repayable, and your monthly instalment, in one box, before you sign. The only standard fees are a 2.5% initiation fee (max P5,000, waived on SOS) and a P45 monthly service fee. Early settlement is always free."],
+  ["What is the RatePromise?", "The APR in your quote is final. It never rises after approval — even if your circumstances change."],
+  ["What is the One-Third Rule?", "No instalment will ever be approved above one-third of your net monthly income. If the numbers don't work, we say so and show you what does."],
+  ["Can I settle early?", "Yes — free, no penalty, ever. On flat-rate SOS loans, unused interest is rebated pro-rata if you settle early."],
+  ["What is Jong Care Cover?", "Credit life insurance included free on every loan above P10,000. If the worst happens — death, permanent disability, dread disease — your outstanding balance is settled up to P300,000, plus a P15,000 funeral benefit. The loan dies with you, never with your family."],
+  ["What if I fall on hard times?", "Talk to us early. You can take a payment holiday of up to 2 months once per loan after 12 clean instalments, or extend your term by up to 24 months with a fresh affordability check. A hardship restructure never worsens your Jong Score, and we refer over-indebted customers to a free NBFIRA-recognised counsellor."],
+  ["How do I apply?", "Chat with Dumela on WhatsApp, visit a branch, or meet a field agent. Bring your Omang and bank details; product-specific documents are listed under The Jong Way."]
+];
+
+const fmtP = new Intl.NumberFormat("en-BW", { style: "currency", currency: "BWP", maximumFractionDigits: 0 });
+const fmtP2 = new Intl.NumberFormat("en-BW", { style: "currency", currency: "BWP", maximumFractionDigits: 2 });
+
+function setWhatsappLinks() {
+  ["navWhatsapp", "heroWhatsapp", "scoreWhatsapp", "applyWhatsapp", "footerWhatsapp", "calcWhatsapp"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.href = WHATSAPP_URL;
+  });
+}
+
+function renderLoans() {
+  const grid = document.getElementById("loanGrid");
+  Object.entries(PRODUCTS).forEach(([key, p]) => {
+    const card = document.createElement("article");
+    card.className = "loan-card";
+    card.innerHTML = `
+      <span class="loan-tag">${p.tag}</span>
+      <h3>${p.name}</h3>
+      <span class="loan-origin">${p.origin}</span>
+      <dl class="loan-stats">
+        <div><dt>Range</dt><dd>${fmtP.format(p.min)} – ${fmtP.format(p.max)}</dd></div>
+        <div><dt>Term</dt><dd>${p.minTerm} – ${p.maxTerm} months</dd></div>
+        <div><dt>Pricing</dt><dd>${p.flat ? "3.75% – 5.25% flat / month" : "APR 8.5% – 24% by tier"}</dd></div>
+      </dl>
+      <p>${p.blurb}</p>
+      <button class="btn btn-primary" type="button" data-apply="${key}">Apply for ${p.name}</button>`;
+    grid.appendChild(card);
+  });
+  grid.querySelectorAll("[data-apply]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const key = btn.dataset.apply;
+      const sel = document.getElementById("product");
+      sel.value = key;
+      syncCalculator();
+      document.getElementById("calculator").scrollIntoView({ behavior: "smooth" });
+    });
+  });
+}
+
+function renderSteps() {
+  const ol = document.getElementById("stepsGrid");
+  STEPS.forEach(([title, body]) => {
+    const li = document.createElement("li");
+    li.innerHTML = `<strong>${title}</strong><span>${body}</span>`;
+    ol.appendChild(li);
+  });
+}
+
+function renderRateTable() {
+  const table = document.getElementById("rateTable");
+  const rows = [
+    ["Gold", "9.75% – 13.5%", "8.5% – 12%", "12% – 15%", "10.5% – 14%", "3.75% flat"],
+    ["Silver", "14% – 18.5%", "12.5% – 16%", "15% – 19%", "14% – 19%", "4.25% flat"],
+    ["Bronze", "19% – 24%", "16.5% – 20%", "19% – 24%", "19% – 24%", "4.75% – 5.25% flat"]
+  ];
+  table.innerHTML = `
+    <thead><tr><th>Jong Score</th><th>Nala APR</th><th>Foundation APR</th><th>Letamo APR</th><th>Golden Years APR</th><th>SOS flat/mo</th></tr></thead>
+    <tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody>`;
+}
+
+function renderFaq() {
+  const list = document.getElementById("faqList");
+  FAQS.forEach(([q, a]) => {
+    const item = document.createElement("div");
+    item.className = "faq-item";
+    item.innerHTML = `<button class="faq-q" type="button">${q}</button><div class="faq-a"><p>${a}</p></div>`;
+    const btn = item.querySelector(".faq-q");
+    const panel = item.querySelector(".faq-a");
+    btn.addEventListener("click", () => {
+      const open = item.classList.toggle("open");
+      panel.style.maxHeight = open ? panel.scrollHeight + "px" : "0px";
+    });
+    list.appendChild(item);
+  });
+}
+
+let currentTier = "silver";
+
+function productKeys() { return Object.keys(PRODUCTS); }
+
+function initCalculator() {
+  const sel = document.getElementById("product");
+  productKeys().forEach(k => {
+    const opt = document.createElement("option");
+    opt.value = k;
+    opt.textContent = PRODUCTS[k].name;
+    sel.appendChild(opt);
+  });
+  sel.value = "nala";
+
+  document.querySelectorAll(".tier").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tier").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentTier = btn.dataset.tier;
+      syncCalculator();
+    });
+  });
+
+  ["product", "amount", "term", "income"].forEach(id => {
+    document.getElementById(id).addEventListener("input", syncCalculator);
+  });
+  syncCalculator();
+}
+
+function syncCalculator() {
+  const key = document.getElementById("product").value;
+  const p = PRODUCTS[key];
+  const amountEl = document.getElementById("amount");
+  const termEl = document.getElementById("term");
+
+  amountEl.min = p.min;
+  amountEl.max = p.max;
+  termEl.min = p.minTerm;
+  termEl.max = p.maxTerm;
+
+  let amount = Math.min(Math.max(Number(amountEl.value), p.min), p.max);
+  let term = Math.min(Math.max(Number(termEl.value), p.minTerm), p.maxTerm);
+  if (amount !== Number(amountEl.value)) amountEl.value = amount;
+  if (term !== Number(termEl.value)) termEl.value = term;
+
+  document.getElementById("amountOut").textContent = fmtP.format(amount);
+  document.getElementById("termOut").textContent = term + (term === 1 ? " month" : " months");
+
+  const [lo, hi] = p.rates[currentTier];
+  const rate = (lo + hi) / 2;
+
+  let monthly, totalInterest;
+  if (p.flat) {
+    totalInterest = amount * (rate / 100) * term;
+    monthly = (amount + totalInterest) / term;
+    document.getElementById("rateOut").textContent = rate.toFixed(2) + "% flat / month";
+  } else {
+    const r = rate / 100 / 12;
+    monthly = r > 0 ? amount * r / (1 - Math.pow(1 + r, -term)) : amount / term;
+    totalInterest = monthly * term - amount;
+    document.getElementById("rateOut").textContent = rate.toFixed(2) + "% APR";
+  }
+
+  const total = amount + totalInterest;
+  document.getElementById("monthlyOut").textContent = fmtP2.format(monthly);
+  document.getElementById("interestOut").textContent = fmtP.format(totalInterest);
+  document.getElementById("totalOut").textContent = fmtP.format(total);
+
+  const note = document.getElementById("affordNote");
+  const income = Number(document.getElementById("income").value);
+  if (income > 0) {
+    if (monthly > income / 3) {
+      note.textContent = "This instalment is above one-third of that income — under our One-Third Rule we'd show you a smaller amount or longer term instead.";
+      note.className = "calc-note warn";
+    } else {
+      note.textContent = "Within the One-Third Rule — this instalment stays under ⅓ of that income.";
+      note.className = "calc-note ok";
+    }
+  } else {
+    note.textContent = "Estimate only. Your real quote includes a ClearCost Summary and RatePromise APR.";
+    note.className = "calc-note";
+  }
+}
+
+const CHAT_QUICK = ["Apply for a loan", "What's my rate?", "How do I repay?", "Hard times?", "Talk to a human"];
+
+const CHAT_RULES = [
+  {
+    match: /apply|loan|borrow|sos|nala|foundation|letamo|golden/i,
+    reply: "Dumela! To apply, tell me which loan fits: SOS (emergencies, P1,000–P60,000, 1–6 months), Nala (life goals, P2,500–P400,000), Foundation (home, P20,000–P500,000), Letamo (business, P5,000–P250,000), or Golden Years (pensioners, P2,000–P200,000). Bring your Omang and bank details — the form takes about 10 minutes. You can also continue this chat on WhatsApp: " + WHATSAPP_URL
+  },
+  {
+    match: /rate|apr|interest|score|price|cost|fee/i,
+    reply: "Your rate depends on your Jong Score (Gold / Silver / Bronze). Nala runs APR 9.75%–24%, Foundation 8.5%–20%, Letamo 12%–24%, Golden Years 10.5%–24%, SOS 3.75%–5.25% flat per month. Your quoted APR is locked by our RatePromise — it never rises after approval. Every quote shows the full cost in one ClearCost box."
+  },
+  {
+    match: /repay|payment|debit|payday|salary|pension/i,
+    reply: "Repayment is a monthly debit order aligned to your pay day with the Everytime Repayment Plan — salary deduction for government and participating employers, pension deduction for Golden Years. Early settlement is always free."
+  },
+  {
+    match: /hard|holiday|restruct|struggl|late/i,
+    reply: "Life has bad seasons and we plan for them. After 12 clean instalments you can take a payment holiday of up to 2 months or extend your term by up to 24 months. A hardship restructure never worsens your Jong Score. Just message us early."
+  },
+  {
+    match: /human|agent|person|branch|call|phone|whatsapp/i,
+    reply: "You can reach a human on WhatsApp any time: " + WHATSAPP_URL + " — or visit a Jong Finance branch. The same Dumela chatbot answers on WhatsApp 24/7."
+  },
+  {
+    match: /hi|hello|dumela|hey|morning|afternoon/i,
+    reply: "Dumela! Welcome to Jong Finance. Right loans, cheap rates, everytime. How can I help you today?"
+  }
+];
+
+function initChat() {
+  const fab = document.getElementById("chatFab");
+  const panel = document.getElementById("chatPanel");
+  const close = document.getElementById("chatClose");
+  const body = document.getElementById("chatBody");
+  const quick = document.getElementById("chatQuick");
+  const form = document.getElementById("chatForm");
+  const input = document.getElementById("chatText");
+  let greeted = false;
+
+  function addMsg(text, who) {
+    const div = document.createElement("div");
+    div.className = "msg " + who;
+    if (who === "bot" && /https?:/.test(text)) {
+      div.innerHTML = text.replace(/(https?:\/\/\S+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
+    } else {
+      div.textContent = text;
+    }
+    body.appendChild(div);
+    body.scrollTop = body.scrollHeight;
+  }
+
+  function botReply(text) {
+    const typing = document.createElement("div");
+    typing.className = "msg bot";
+    typing.textContent = "…";
+    body.appendChild(typing);
+    body.scrollTop = body.scrollHeight;
+    setTimeout(() => {
+      typing.remove();
+      const rule = CHAT_RULES.find(r => r.match.test(text));
+      addMsg(rule ? rule.reply : "Thanks for your message! I can help with applying for a loan, rates and fees, repayment options, or hardship support. Or tap “Talk to a human” to reach us on WhatsApp: " + WHATSAPP_URL, "bot");
+    }, 700);
+  }
+
+  function openChat() {
+    panel.hidden = false;
+    if (!greeted) {
+      greeted = true;
+      botReply("dumela");
+    }
+    input.focus();
+  }
+
+  fab.addEventListener("click", () => {
+    panel.hidden ? openChat() : (panel.hidden = true);
+  });
+  close.addEventListener("click", () => { panel.hidden = true; });
+  document.getElementById("openChatBtn").addEventListener("click", openChat);
+
+  CHAT_QUICK.forEach(label => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = label;
+    b.addEventListener("click", () => {
+      addMsg(label, "user");
+      botReply(label);
+    });
+    quick.appendChild(b);
+  });
+
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const text = input.value.trim();
+    if (!text) return;
+    addMsg(text, "user");
+    input.value = "";
+    botReply(text);
+  });
+}
+
+setWhatsappLinks();
+renderLoans();
+renderSteps();
+renderRateTable();
+renderFaq();
+initCalculator();
+initChat();
