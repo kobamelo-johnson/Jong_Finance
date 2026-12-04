@@ -49,14 +49,10 @@ try {
 
 <section class="hero">
   <div class="hero-bg" aria-hidden="true">
-    <img class="hero-img" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=1800&q=75" alt="" onerror="this.onerror=null;this.src='assets/img/signboard.png'">
-    <div class="hero-scrim"></div>
+    <div class="blob blob-a"></div>
+    <div class="blob blob-b"></div>
     <div class="hero-noise"></div>
   </div>
-  <span class="corner-arc c-tl" aria-hidden="true"></span>
-  <span class="corner-arc c-tr" aria-hidden="true"></span>
-  <span class="corner-arc c-bl" aria-hidden="true"></span>
-  <span class="corner-arc c-br" aria-hidden="true"></span>
   <div class="hero-inner">
     <div class="hero-copy">
       <div class="hero-lines" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -64,19 +60,29 @@ try {
       <h1 class="hero-anim">Right Loans.<br>Cheap Rates.<br><span class="serif-accent">Everytime.</span></h1>
       <p class="lede hero-anim">Botswana's responsible lender. The whole cost in one box before you sign.</p>
       <div class="hero-actions hero-anim">
-        <a class="btn btn-gold btn-lg" href="#calculator">Estimate my repayment</a>
-        <a class="btn btn-glass btn-lg" id="heroWhatsapp" href="#" target="_blank" rel="noopener">Chat with Dumela on WhatsApp</a>
+        <a class="btn btn-hero btn-lg" href="#calculator">Estimate my repayment</a>
+        <a class="btn btn-whatsapp btn-lg" id="heroWhatsapp" href="#" target="_blank" rel="noopener">Chat with Dumela on WhatsApp</a>
       </div>
       <p class="hero-note hero-anim">RatePromise · One-Third Rule · Free Jong Care Cover above P10,000</p>
     </div>
 
-    <div class="quick-card hero-anim">
-      <div class="quick-head"><span>Quick estimate</span><span class="quick-live">live</span></div>
-      <label class="quick-amount"><output id="quickAmountOut">P50,000</output>
-        <input type="range" id="quickAmount" min="2500" max="400000" step="500" value="50000">
-      </label>
-      <div class="quick-result"><span>Nala Loan · 36 mo · Silver</span><strong id="quickMonthly">—</strong></div>
-      <a href="#calculator" class="quick-link">Open full calculator →</a>
+    <div class="hero-visual-wrap hero-anim">
+      <div class="hero-arch">
+        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=1200&q=75" alt="A Jong Finance customer" onerror="this.onerror=null;this.src='assets/img/signboard.png'">
+      </div>
+      <div class="trust-chip">
+        <span class="trust-stars" aria-hidden="true">★★★★★</span>
+        <strong>Loved by borrowers</strong>
+        <span>across Botswana</span>
+      </div>
+      <div class="quick-card">
+        <div class="quick-head"><span>Quick estimate</span><span class="quick-live">live</span></div>
+        <label class="quick-amount"><output id="quickAmountOut">P50,000</output>
+          <input type="range" id="quickAmount" min="2500" max="400000" step="500" value="50000">
+        </label>
+        <div class="quick-result"><span>Nala Loan · 36 mo · Silver</span><strong id="quickMonthly">—</strong></div>
+        <a href="#calculator" class="quick-link">Open full calculator →</a>
+      </div>
     </div>
   </div>
 
