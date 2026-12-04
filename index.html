@@ -67,10 +67,14 @@ try {
     </div>
 
     <div class="hero-stage">
+      <span class="corner c-tl" aria-hidden="true"></span>
+      <span class="corner c-tr" aria-hidden="true"></span>
+      <span class="corner c-bl" aria-hidden="true"></span>
+      <span class="corner c-br" aria-hidden="true"></span>
       <div class="hero-visual">
-        <img src="assets/img/signboard.png" alt="The Jong Finance signboard outside a branch">
+        <img src="https://images.unsplash.com/photo-1591005383716-6f55494025f8?auto=format&fit=crop&w=1400&q=70" alt="Aerial view of the Gaborone central business district, Botswana" onerror="this.onerror=null;this.src='assets/img/signboard.png'">
         <div class="visual-scrim"></div>
-        <span class="visual-badge"><span class="approve-dot"></span>A Jong Finance branch</span>
+        <span class="visual-badge"><span class="approve-dot"></span>Gaborone CBD · Botswana</span>
       </div>
       <div class="approve-card" id="approveCard" aria-hidden="true">
         <div class="approve-head"><span class="approve-dot"></span><span id="approveTitle">Loan approved</span></div>
@@ -153,9 +157,16 @@ try {
         <p class="eyebrow">01 — The product family</p>
         <h2>Five loans, each with its own name and its own job</h2>
       </div>
-      <p class="section-lede">We never sell you the wrong product. Pick the loan that fits the need — if it doesn't fit, we say so and show you what does.</p>
+      <div class="head-side">
+        <p class="section-lede">We never sell you the wrong product. Pick the loan that fits the need — if it doesn't fit, we say so and show you what does.</p>
+        <div class="head-tools">
+          <button class="car-btn" id="carPrev" type="button" aria-label="Scroll loans left">‹</button>
+          <button class="car-btn" id="carNext" type="button" aria-label="Scroll loans right">›</button>
+          <button class="btn btn-ghost" id="viewAllBtn" type="button">View all</button>
+        </div>
+      </div>
     </div>
-    <div class="loan-grid" id="loanGrid"></div>
+    <div class="loan-track" id="loanGrid"></div>
   </div>
 </section>
 
@@ -270,6 +281,22 @@ try {
 </section>
 
 </main>
+
+<div class="loan-modal" id="loanModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-backdrop" id="modalBackdrop"></div>
+  <div class="modal-card">
+    <button class="modal-close" id="modalClose" type="button" aria-label="Close">×</button>
+    <div class="modal-img" id="modalImgWrap"><img id="modalImg" src="" alt=""></div>
+    <div class="modal-body">
+      <span class="loan-tag" id="modalTag"></span>
+      <h3 id="modalTitle"></h3>
+      <p class="loan-origin" id="modalOrigin"></p>
+      <dl class="loan-stats" id="modalStats"></dl>
+      <p id="modalBlurb"></p>
+      <a class="btn btn-primary btn-block" id="modalApply" href="#" target="_blank" rel="noopener">Apply on WhatsApp</a>
+    </div>
+  </div>
+</div>
 
 <footer class="footer">
   <div class="container footer-grid">

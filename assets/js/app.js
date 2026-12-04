@@ -102,12 +102,11 @@ function setWhatsappLinks() {
 }
 
 function renderLoans() {
-  const grid = document.getElementById("loanGrid");
+  const track = document.getElementById("loanGrid");
   Object.entries(PRODUCTS).forEach(([key, p]) => {
     const card = document.createElement("article");
     card.className = "loan-card";
     card.innerHTML = `
-      <div class="loan-img"><img src="${IMAGES[key]}" alt="" loading="lazy" onerror="this.remove()"></div>
       <div class="loan-body">
         <span class="loan-icon">${ICONS[key] || ""}</span>
         <span class="loan-tag">${p.tag}</span>
@@ -115,23 +114,62 @@ function renderLoans() {
         <span class="loan-origin">${p.origin}</span>
         <dl class="loan-stats">
           <div><dt>Range</dt><dd>${fmtP.format(p.min)} – ${fmtP.format(p.max)}</dd></div>
-          <div><dt>Term</dt><dd>${p.minTerm} – ${p.maxTerm} months</dd></div>
-          <div><dt>Pricing</dt><dd>${p.flat ? "3.75% – 5.25% flat / month" : "APR 8.5% – 24% by tier"}</dd></div>
+          <div><dt>Term</dt><dd>${p.minTerm} – ${p.maxTerm} mo</dd></div>
+          <div><dt>Pricing</dt><dd>${p.flat ? "3.75–5.25% flat/mo" : "APR 8.5–24%"}</dd></div>
         </dl>
-        <p>${p.blurb}</p>
-        <button class="btn btn-primary" type="button" data-apply="${key}">Apply for ${p.name}</button>
+        <button class="btn btn-ghost" type="button" data-details="${key}">View details</button>
       </div>`;
-    grid.appendChild(card);
+    track.appendChild(card);
   });
-  grid.querySelectorAll("[data-apply]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const key = btn.dataset.apply;
-      const sel = document.getElementById("product");
-      sel.value = key;
-      syncCalculator();
-      document.getElementById("calculator").scrollIntoView({ behavior: "smooth" });
-    });
+  track.querySelectorAll("[data-details]").forEach(btn => {
+    btn.addEventListener("click", () => openLoanModal(btn.dataset.details));
   });
+}
+
+function openLoanModal(key) {
+  const p = PRODUCTS[key];
+  document.getElementById("modalTag").textContent = p.tag;
+  document.getElementById("modalTitle").textContent = p.name;
+  document.getElementById("modalOrigin").textContent = p.origin;
+  document.getElementById("modalBlurb").textContent = p.blurb;
+  document.getElementById("modalStats").innerHTML = `
+    <div><dt>Range</dt><dd>${fmtP.format(p.min)} – ${fmtP.format(p.max)}</dd></div>
+    <div><dt>Term</dt><dd>${p.minTerm} – ${p.maxTerm} months</dd></div>
+    <div><dt>Pricing</dt><dd>${p.flat ? "3.75% – 5.25% flat per month" : "APR 8.5% – 24% by Jong Score tier"}</dd></div>`;
+  const img = document.getElementById("modalImg");
+  img.src = IMAGES[key];
+  img.onerror = () => { document.getElementById("modalImgWrap").style.display = "none"; };
+  document.getElementById("modalImgWrap").style.display = "";
+  const apply = document.getElementById("modalApply");
+  apply.textContent = "Apply for " + p.name + " on WhatsApp";
+  apply.href = WHATSAPP_URL;
+  apply.onclick = () => {
+    const sel = document.getElementById("product");
+    sel.value = key;
+    syncCalculator();
+  };
+  document.getElementById("loanModal").hidden = false;
+  document.body.style.overflow = "hidden";
+}
+
+function closeLoanModal() {
+  document.getElementById("loanModal").hidden = true;
+  document.body.style.overflow = "";
+}
+
+function initLoansUI() {
+  const track = document.getElementById("loanGrid");
+  document.getElementById("carPrev").addEventListener("click", () => track.scrollBy({ left: -320, behavior: "smooth" }));
+  document.getElementById("carNext").addEventListener("click", () => track.scrollBy({ left: 320, behavior: "smooth" }));
+  const viewAll = document.getElementById("viewAllBtn");
+  viewAll.addEventListener("click", () => {
+    const all = track.classList.toggle("loans-all");
+    track.parentElement.classList.toggle("loans-all", all);
+    viewAll.textContent = all ? "Show less" : "View all";
+  });
+  document.getElementById("modalClose").addEventListener("click", closeLoanModal);
+  document.getElementById("modalBackdrop").addEventListener("click", closeLoanModal);
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeLoanModal(); });
 }
 
 function renderSteps() {
@@ -453,6 +491,7 @@ initTheme();
 initMotifs();
 renderMarquee();
 initApproveCycler();
+initLoansUI();
 initMotion();
 initCalculator();
 initChat();
