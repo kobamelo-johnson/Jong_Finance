@@ -103,7 +103,7 @@ const fmtP = new Intl.NumberFormat("en-BW", { style: "currency", currency: "BWP"
 const fmtP2 = new Intl.NumberFormat("en-BW", { style: "currency", currency: "BWP", maximumFractionDigits: 2 });
 
 function setWhatsappLinks() {
-  ["navWhatsapp", "heroWhatsapp", "scoreWhatsapp", "applyWhatsapp", "footerWhatsapp", "calcWhatsapp", "clarityWhatsapp"].forEach(id => {
+  ["navWhatsapp", "heroWhatsapp", "scoreWhatsapp", "applyWhatsapp", "footerWhatsapp", "calcWhatsapp", "cardWhatsapp"].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.href = WHATSAPP_URL;
   });
@@ -234,6 +234,7 @@ function initLoansUI() {
 
 function initQuickEstimate() {
   const slider = document.getElementById("quickAmount");
+  if (!slider) return;
   const out = document.getElementById("quickAmountOut");
   const monthly = document.getElementById("quickMonthly");
   const total = document.getElementById("quickTotal");
@@ -603,8 +604,77 @@ function initNav() {
   onScroll();
 }
 
+function initHeroCard() {
+  const amount = document.getElementById("heroAmountSlider");
+  const term = document.getElementById("heroTermSlider");
+  if (!amount || !term) return;
+  const p = PRODUCTS.nala;
+  const rate = (p.rates.silver[0] + p.rates.silver[1]) / 2;
+  const rateTag = document.getElementById("heroRateTag");
+  if (rateTag) rateTag.textContent = `APR ${rate.toFixed(2)}% · Silver tier`;
+  const fmtW = v => "P " + Math.round(v).toLocaleString("en-US");
+  const fmtE = v => "P " + v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  function update() {
+    const a = Number(amount.value);
+    const n = Number(term.value);
+    const r = rate / 100 / 12;
+    const m = a * r / (1 - Math.pow(1 + r, -n));
+    const total = m * n;
+    const interest = total - a;
+    document.getElementById("heroAmountDisplay").textContent = fmtW(a);
+    document.getElementById("heroTermDisplay").textContent = n + (n === 1 ? " Month" : " Months");
+    document.getElementById("heroTotalRepayable").textContent = fmtW(total);
+    document.getElementById("heroPrincipalVal").textContent = fmtW(a);
+    document.getElementById("heroInterestVal").textContent = fmtW(interest);
+    document.getElementById("heroPrincipalPct").textContent = (a / total * 100).toFixed(1) + "%";
+    document.getElementById("heroInterestPct").textContent = (interest / total * 100).toFixed(1) + "%";
+    document.getElementById("heroBeamPrincipal").style.width = (a / total * 100).toFixed(2) + "%";
+    document.getElementById("heroBeamInterest").style.width = (interest / total * 100).toFixed(2) + "%";
+    document.getElementById("heroMonthlyInstallment").textContent = fmtE(m);
+  }
+  amount.addEventListener("input", update);
+  term.addEventListener("input", update);
+  update();
+
+  const card = document.getElementById("heroClarityCard");
+  const glare = document.getElementById("heroGlare");
+  if (card && glare && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    card.addEventListener("mousemove", e => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const rx = ((y - rect.height / 2) / (rect.height / 2)) * -3.5;
+      const ry = ((x - rect.width / 2) / (rect.width / 2)) * 3.5;
+      card.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+      glare.style.setProperty("--glare-x", ((x / rect.width) * 100).toFixed(1) + "%");
+      glare.style.setProperty("--glare-y", ((y / rect.height) * 100).toFixed(1) + "%");
+    });
+    card.addEventListener("mouseleave", () => {
+      card.style.transform = "rotateX(0deg) rotateY(0deg)";
+      glare.style.setProperty("--glare-x", "50%");
+      glare.style.setProperty("--glare-y", "20%");
+    });
+  }
+}
+
+function initMobileMenu() {
+  const btn = document.getElementById("menuBtn");
+  const menu = document.getElementById("mobileMenu");
+  if (!btn || !menu) return;
+  btn.addEventListener("click", () => {
+    const open = menu.classList.toggle("open");
+    btn.setAttribute("aria-expanded", String(open));
+  });
+  menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+    menu.classList.remove("open");
+    btn.setAttribute("aria-expanded", "false");
+  }));
+}
+
 initTheme();
 initNav();
+initMobileMenu();
+initHeroCard();
 initMotifs();
 renderMarquee();
 initLoansUI();
