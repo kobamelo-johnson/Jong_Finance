@@ -10,6 +10,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/styles.css">
 <link rel="icon" type="image/png" href="assets/img/logo-icon.png">
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+</script>
 </head>
 <body>
 
@@ -63,16 +66,12 @@
     </div>
 
     <div class="hero-stage">
-      <div class="video-panel">
-        <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="metadata"
-          poster="https://images.pexels.com/videos/5020282/20-25----5020282.jpeg?auto=compress&cs=tinysrgb&w=1600">
-          <source src="https://videos.pexels.com/video-files/5020282/5020282-hd_1920_1080_50fps.mp4" type="video/mp4">
-          <source src="https://videos.pexels.com/video-files/5020282/5020282-hd_1280_720_50fps.mp4" type="video/mp4">
-          <source src="https://videos.pexels.com/video-files/3255275/3255275-hd_1920_1080_25fps.mp4" type="video/mp4">
-          <source src="https://videos.pexels.com/video-files/5981611/5981611-hd_1920_1080_30fps.mp4" type="video/mp4">
-        </video>
-        <div class="video-scrim"></div>
-        <span class="video-badge"><span class="approve-dot"></span>Inside a Jong Finance branch</span>
+      <div class="stage-3d" id="stage3d">
+        <div class="stage-fallback" aria-hidden="true">
+          <img src="assets/img/logo-icon.png" alt="">
+        </div>
+        <canvas id="gl" aria-label="Interactive 3D Jong Finance emblem — drag to rotate"></canvas>
+        <span class="stage-hint">Drag to spin</span>
       </div>
       <div class="approve-card" id="approveCard" aria-hidden="true">
         <div class="approve-head"><span class="approve-dot"></span><span id="approveTitle">Loan approved</span></div>
@@ -307,6 +306,14 @@
         <li><a href="#calculator">Loan calculator</a></li>
       </ul>
     </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+26775827000">+267 75 827 000</a></li>
+        <li><a href="tel:+26777106922">+267 77 106 922</a></li>
+        <li><a href="mailto:sales@jongfinance.co.bw">sales@jongfinance.co.bw</a></li>
+      </ul>
+    </div>
   </div>
   <div class="container footer-legal">
     <p>Jong Finance operates within Botswana's Consumer Protection Act interest-rate caps and NBFIRA regulations. APRs disclosed on every quote per the Credit Information Act. Affordability assessed under the One-Third Rule. Data handled per the Botswana Data Protection Act 2024.</p>
@@ -336,5 +343,6 @@
 </div>
 
 <script src="assets/js/app.js"></script>
+<script type="module" src="assets/js/hero3d.js"></script>
 </body>
 </html>

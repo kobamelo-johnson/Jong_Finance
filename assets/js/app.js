@@ -1,4 +1,4 @@
-const WHATSAPP_NUMBER = "267710000000";
+const WHATSAPP_NUMBER = "267758270000";
 const WHATSAPP_URL = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent("Dumela! I'd like to apply for a loan with Jong Finance.");
 
 const PRODUCTS = {
@@ -436,14 +436,6 @@ function initTheme() {
   });
 }
 
-function initHeroVideo() {
-  const video = document.getElementById("heroVideo");
-  if (!video) return;
-  const hide = () => { video.style.display = "none"; };
-  video.querySelectorAll("source").forEach(s => s.addEventListener("error", hide));
-  video.addEventListener("error", hide);
-}
-
 setWhatsappLinks();
 renderLoans();
 renderSteps();
@@ -458,7 +450,6 @@ function initMotifs() {
 }
 
 initTheme();
-initHeroVideo();
 initMotifs();
 renderMarquee();
 initApproveCycler();
