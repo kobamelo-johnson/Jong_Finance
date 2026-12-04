@@ -668,8 +668,9 @@ function initMobileMenu() {
 }
 
 function initCursor() {
-  if (!window.matchMedia("(pointer: fine)").matches) return;
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const finePointer = window.matchMedia("(any-pointer: fine)").matches || window.matchMedia("(hover: hover)").matches;
+  if (!finePointer) return;
+  const ease = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 1 : 0.18;
   const ring = document.createElement("div");
   ring.id = "cursorRing";
   document.body.appendChild(ring);
@@ -683,8 +684,8 @@ function initCursor() {
     ring.classList.add("on");
   }, { passive: true });
   (function loop() {
-    x += (tx - x) * 0.18;
-    y += (ty - y) * 0.18;
+    x += (tx - x) * ease;
+    y += (ty - y) * ease;
     ring.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
     requestAnimationFrame(loop);
   })();
