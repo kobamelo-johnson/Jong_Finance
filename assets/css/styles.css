@@ -132,6 +132,39 @@ h3 { font-size: 1.25rem; }
 .lines i:nth-child(2) { width: 0.6875rem; background: var(--motif-2); }
 .lines i:nth-child(3) { display: none; }
 
+#cursorRing {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10000;
+  width: 2rem;
+  height: 2rem;
+  border: 0.09375rem solid var(--cobalt);
+  border-radius: 50%;
+  background: transparent;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform;
+  transition: width 0.2s ease, height 0.2s ease, border-radius 0.25s ease, rotate 0.25s ease, background 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+#cursorRing.on { opacity: 0.9; }
+#cursorRing.cursor-hover {
+  width: 3.1rem;
+  height: 3.1rem;
+  border-radius: 32%;
+  rotate: 45deg;
+  background: color-mix(in srgb, var(--cobalt) 14%, transparent);
+  border-color: var(--ink);
+}
+#cursorRing.cursor-down {
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 50%;
+  rotate: 0deg;
+  background: color-mix(in srgb, var(--ink) 28%, transparent);
+}
+@media (pointer: coarse) { #cursorRing { display: none; } }
+
 .film-grain {
   position: fixed;
   inset: 0;
