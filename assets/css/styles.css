@@ -1037,11 +1037,11 @@ input[type="range"]::-moz-range-thumb {
   width: 3.75rem;
   height: 3.75rem;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  background: rgba(201, 162, 39, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: linear-gradient(150deg, rgba(33, 49, 130, 0.88), rgba(22, 34, 97, 0.82));
   backdrop-filter: blur(0.5rem);
   -webkit-backdrop-filter: blur(0.5rem);
-  color: #2a2200;
+  color: #fff;
   cursor: pointer;
   box-shadow: var(--shadow-lg);
   display: grid;
@@ -1050,9 +1050,15 @@ input[type="range"]::-moz-range-thumb {
   animation: fabpulse 3s ease-in-out infinite;
 }
 @keyframes fabpulse {
-  0%, 100% { box-shadow: var(--shadow-lg), 0 0 0 0 rgba(201, 162, 39, 0.4); }
-  50% { box-shadow: var(--shadow-lg), 0 0 0 0.875rem rgba(201, 162, 39, 0); }
+  0%, 100% { box-shadow: var(--shadow-lg), 0 0 0 0 rgba(33, 49, 130, 0.45); }
+  50% { box-shadow: var(--shadow-lg), 0 0 0 0.875rem rgba(33, 49, 130, 0); }
 }
+:root[data-theme="dark"] .chat-fab { background: linear-gradient(150deg, rgba(124, 156, 245, 0.9), rgba(32, 88, 168, 0.85)); }
+@keyframes fabpulseDark {
+  0%, 100% { box-shadow: var(--shadow-lg), 0 0 0 0 rgba(124, 156, 245, 0.45); }
+  50% { box-shadow: var(--shadow-lg), 0 0 0 0.875rem rgba(124, 156, 245, 0); }
+}
+:root[data-theme="dark"] .chat-fab { animation: fabpulseDark 3s ease-in-out infinite; }
 .chat-fab:hover { transform: scale(1.06); }
 .chat-fab-dot {
   position: absolute;
@@ -1124,7 +1130,7 @@ input[type="range"]::-moz-range-thumb {
 :root[data-theme="dark"] .chat-input { background: rgba(255, 255, 255, 0.05); }
 .chat-input input { flex: 1; font: inherit; font-size: 0.875rem; border: 1px solid var(--line); border-radius: 999px; padding: 0.625rem 1rem; background: rgba(255, 255, 255, 0.55); color: var(--text); }
 :root[data-theme="dark"] .chat-input input { background: rgba(255, 255, 255, 0.08); }
-.chat-input button { width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 0; background: var(--gold); color: #2a2200; cursor: pointer; font-size: 0.875rem; }
+.chat-input button { width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 0; background: linear-gradient(135deg, var(--ink-deep), var(--cobalt)); color: #fff; cursor: pointer; font-size: 0.875rem; }
 
 /* Reference-style navbar */
 .nav-inner { height: 5rem; }
