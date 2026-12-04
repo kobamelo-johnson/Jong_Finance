@@ -559,7 +559,8 @@ input[type="range"] { width: 100%; accent-color: var(--motif-2); cursor: pointer
 
 .loan-section-sub { color: var(--muted); font-size: 0.9375rem; margin-top: 0.5rem; transition: opacity 0.25s ease; }
 .loan-section-sub.fade, #loanSectionTitle.fade { opacity: 0; }
-#loanSectionTitle { transition: opacity 0.25s ease; }
+#loanSectionTitle { transition: opacity 0.25s ease, color 0.35s ease; color: var(--loan-title, var(--heading)); }
+:root[data-theme="dark"] #loanSectionTitle { color: color-mix(in srgb, var(--loan-title, var(--heading)) 62%, #fff); }
 
 .stage-carousel { position: relative; overflow: hidden; padding: 1.5rem 0; }
 .stage-track {

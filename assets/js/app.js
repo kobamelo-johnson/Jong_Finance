@@ -177,6 +177,7 @@ function goToLoan(i) {
   setTimeout(() => {
     title.textContent = p.name;
     sub.textContent = p.origin + " — " + p.tag.toLowerCase() + " · " + fmtP.format(p.min) + " to " + fmtP.format(p.max);
+    title.style.setProperty("--loan-title", LOAN_ACCENTS[LOAN_KEYS[activeLoan]]);
     title.classList.remove("fade");
     sub.classList.remove("fade");
   }, 220);
@@ -221,6 +222,14 @@ function initLoansUI() {
   document.addEventListener("keydown", e => { if (e.key === "Escape") closeLoanModal(); });
   window.addEventListener("resize", () => goToLoan(activeLoan));
   goToLoan(activeLoan);
+  const loansSection = document.getElementById("loans");
+  const titleEl = document.getElementById("loanSectionTitle");
+  new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) titleEl.style.setProperty("--loan-title", LOAN_ACCENTS[LOAN_KEYS[activeLoan]]);
+      else titleEl.style.removeProperty("--loan-title");
+    });
+  }, { threshold: 0.2 }).observe(loansSection);
 }
 
 function initQuickEstimate() {
