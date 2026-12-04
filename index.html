@@ -75,12 +75,22 @@ try {
         <strong>Loved by borrowers</strong>
         <span>across Botswana</span>
       </div>
-      <div class="quick-card">
-        <div class="quick-head"><span>Quick estimate</span><span class="quick-live">live</span></div>
+      <div class="clarity-card">
+        <div class="quick-head"><span>Clarity card</span><span class="quick-live">live</span></div>
+        <div class="clarity-monthly"><span>Monthly repayment</span><strong id="quickMonthly">—</strong></div>
+        <div class="beam" aria-hidden="true">
+          <span class="beam-principal" id="beamPrincipal"></span>
+          <span class="beam-interest" id="beamInterest"></span>
+        </div>
+        <div class="beam-legend">
+          <span><i class="dot dot-principal"></i>Principal <b id="beamPrincipalOut">—</b></span>
+          <span><i class="dot dot-interest"></i>Interest <b id="beamInterestOut">—</b></span>
+        </div>
         <label class="quick-amount"><output id="quickAmountOut">P50,000</output>
-          <input type="range" id="quickAmount" min="2500" max="400000" step="500" value="50000">
+          <input type="range" id="quickAmount" min="2500" max="400000" step="500" value="50000" aria-label="Loan amount">
         </label>
-        <div class="quick-result"><span>Nala Loan · 36 mo · Silver</span><strong id="quickMonthly">—</strong></div>
+        <div class="quick-result"><span>Nala Loan · 36 mo · Silver</span><strong id="quickTotal">—</strong></div>
+        <a class="clarity-cta" id="clarityWhatsapp" href="#" target="_blank" rel="noopener">Check your rate in 2 minutes — zero credit impact</a>
         <a href="#calculator" class="quick-link">Open full calculator →</a>
       </div>
     </div>
@@ -127,6 +137,10 @@ try {
               <div><dt>Total interest</dt><dd id="interestOut">—</dd></div>
               <div><dt>Total repayable</dt><dd id="totalOut">—</dd></div>
             </dl>
+            <div class="beam beam-calc" aria-hidden="true">
+              <span class="beam-principal" id="calcBeamPrincipal"></span>
+              <span class="beam-interest" id="calcBeamInterest"></span>
+            </div>
             <p class="calc-note" id="affordNote"></p>
           </div>
           <a class="btn btn-primary btn-block" id="calcWhatsapp" href="#" target="_blank" rel="noopener">Start this application on WhatsApp</a>

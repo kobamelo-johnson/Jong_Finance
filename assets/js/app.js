@@ -103,7 +103,7 @@ const fmtP = new Intl.NumberFormat("en-BW", { style: "currency", currency: "BWP"
 const fmtP2 = new Intl.NumberFormat("en-BW", { style: "currency", currency: "BWP", maximumFractionDigits: 2 });
 
 function setWhatsappLinks() {
-  ["navWhatsapp", "heroWhatsapp", "scoreWhatsapp", "applyWhatsapp", "footerWhatsapp", "calcWhatsapp"].forEach(id => {
+  ["navWhatsapp", "heroWhatsapp", "scoreWhatsapp", "applyWhatsapp", "footerWhatsapp", "calcWhatsapp", "clarityWhatsapp"].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.href = WHATSAPP_URL;
   });
@@ -236,13 +236,26 @@ function initQuickEstimate() {
   const slider = document.getElementById("quickAmount");
   const out = document.getElementById("quickAmountOut");
   const monthly = document.getElementById("quickMonthly");
+  const total = document.getElementById("quickTotal");
+  const beamP = document.getElementById("beamPrincipal");
+  const beamI = document.getElementById("beamInterest");
+  const beamPOut = document.getElementById("beamPrincipalOut");
+  const beamIOut = document.getElementById("beamInterestOut");
   const p = PRODUCTS.nala;
   const rate = (p.rates.silver[0] + p.rates.silver[1]) / 2 / 100 / 12;
   const n = 36;
   function update() {
     const a = Number(slider.value);
+    const m = a * rate / (1 - Math.pow(1 + rate, -n));
+    const interest = m * n - a;
     out.textContent = fmtP.format(a);
-    monthly.textContent = fmtP.format(a * rate / (1 - Math.pow(1 + rate, -n)));
+    monthly.textContent = fmtP.format(m);
+    total.textContent = fmtP.format(a + interest);
+    const pct = Math.max(4, Math.min(96, (a / (a + interest)) * 100));
+    beamP.style.width = pct + "%";
+    beamI.style.width = (100 - pct) + "%";
+    beamPOut.textContent = fmtP.format(a);
+    beamIOut.textContent = fmtP.format(interest);
   }
   slider.addEventListener("input", update);
   update();
@@ -369,6 +382,13 @@ function syncCalculator() {
   monthlyEl.classList.add("bump");
   document.getElementById("interestOut").textContent = fmtP.format(totalInterest);
   document.getElementById("totalOut").textContent = fmtP.format(total);
+  const calcP = document.getElementById("calcBeamPrincipal");
+  const calcI = document.getElementById("calcBeamInterest");
+  if (calcP && total > 0) {
+    const pct = Math.max(4, Math.min(96, (amount / total) * 100));
+    calcP.style.width = pct + "%";
+    calcI.style.width = (100 - pct) + "%";
+  }
 
   const note = document.getElementById("affordNote");
   const income = Number(document.getElementById("income").value);
