@@ -541,10 +541,7 @@ function initMotion() {
   });
   const io = new IntersectionObserver(entries => {
     entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add("visible");
-        io.unobserve(e.target);
-      }
+      e.target.classList.toggle("visible", e.isIntersecting);
     });
   }, { threshold: 0.12 });
   reveals.forEach(el => io.observe(el));
@@ -554,7 +551,6 @@ function initMotion() {
     entries.forEach(e => {
       if (!e.isIntersecting) return;
       const el = e.target;
-      cio.unobserve(el);
       const target = Number(el.dataset.count);
       const prefix = el.dataset.prefix || "";
       const suffix = el.dataset.suffix || "";
