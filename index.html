@@ -15,7 +15,7 @@ try {
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/styles.css">
 <link rel="icon" type="image/png" href="assets/img/logo-icon.png">
 </head>
@@ -49,41 +49,34 @@ try {
 
 <section class="hero">
   <div class="hero-bg" aria-hidden="true">
-    <div class="blob blob-a"></div>
-    <div class="blob blob-b"></div>
+    <img class="hero-img" src="https://images.unsplash.com/photo-1591005383716-6f55494025f8?auto=format&fit=crop&w=1800&q=75" alt="" onerror="this.onerror=null;this.src='assets/img/signboard.png'">
+    <div class="hero-scrim"></div>
     <div class="hero-noise"></div>
   </div>
-  <div class="container hero-grid">
+  <span class="corner-arc c-tl" aria-hidden="true"></span>
+  <span class="corner-arc c-tr" aria-hidden="true"></span>
+  <span class="corner-arc c-bl" aria-hidden="true"></span>
+  <span class="corner-arc c-br" aria-hidden="true"></span>
+  <div class="hero-inner">
     <div class="hero-copy">
       <div class="hero-lines" aria-hidden="true"><i></i><i></i><i></i></div>
-      <p class="eyebrow eyebrow-pill">Dumela. Welcome to Jong Finance.</p>
-      <h1>Right Loans.<br>Cheap Rates.<br><span class="accent-grad">Everytime.</span></h1>
-      <p class="lede">Botswana's responsible lender. The whole cost in one box before you sign.</p>
-      <div class="hero-actions">
-        <a class="btn btn-hero" href="#calculator">Estimate my repayment</a>
-        <a class="btn btn-whatsapp" id="heroWhatsapp" href="#" target="_blank" rel="noopener">Chat with Dumela on WhatsApp</a>
+      <p class="eyebrow eyebrow-pill hero-anim">Dumela. Welcome to Jong Finance.</p>
+      <h1 class="hero-anim">Right Loans.<br>Cheap Rates.<br><span class="serif-accent">Everytime.</span></h1>
+      <p class="lede hero-anim">Botswana's responsible lender. The whole cost in one box before you sign.</p>
+      <div class="hero-actions hero-anim">
+        <a class="btn btn-gold btn-lg" href="#calculator">Estimate my repayment</a>
+        <a class="btn btn-glass btn-lg" id="heroWhatsapp" href="#" target="_blank" rel="noopener">Chat with Dumela on WhatsApp</a>
       </div>
-      <p class="hero-note">RatePromise · One-Third Rule · Free Jong Care Cover above P10,000</p>
+      <p class="hero-note hero-anim">RatePromise · One-Third Rule · Free Jong Care Cover above P10,000</p>
     </div>
 
-    <div class="hero-stage" id="heroStage">
-      <span class="corner-arc c-tl" aria-hidden="true"></span>
-      <span class="corner-arc c-tr" aria-hidden="true"></span>
-      <span class="corner-arc c-bl" aria-hidden="true"></span>
-      <span class="corner-arc c-br" aria-hidden="true"></span>
-      <div class="hero-visual" id="heroVisual">
-        <img src="https://images.unsplash.com/photo-1591005383716-6f55494025f8?auto=format&fit=crop&w=1400&q=70" alt="Aerial view of the Gaborone central business district, Botswana" onerror="this.onerror=null;this.src='assets/img/signboard.png'">
-        <div class="visual-scrim"></div>
-        <span class="visual-badge"><span class="approve-dot"></span>Gaborone CBD · Botswana</span>
-      </div>
-      <div class="quick-card">
-        <div class="quick-head"><span>Quick estimate</span><span class="quick-live">live</span></div>
-        <label class="quick-amount"><output id="quickAmountOut">P50,000</output>
-          <input type="range" id="quickAmount" min="2500" max="400000" step="500" value="50000">
-        </label>
-        <div class="quick-result"><span>Nala Loan · 36 mo · Silver</span><strong id="quickMonthly">—</strong></div>
-        <a href="#calculator" class="quick-link">Open full calculator →</a>
-      </div>
+    <div class="quick-card hero-anim">
+      <div class="quick-head"><span>Quick estimate</span><span class="quick-live">live</span></div>
+      <label class="quick-amount"><output id="quickAmountOut">P50,000</output>
+        <input type="range" id="quickAmount" min="2500" max="400000" step="500" value="50000">
+      </label>
+      <div class="quick-result"><span>Nala Loan · 36 mo · Silver</span><strong id="quickMonthly">—</strong></div>
+      <a href="#calculator" class="quick-link">Open full calculator →</a>
     </div>
   </div>
 
