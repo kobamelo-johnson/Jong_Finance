@@ -36,13 +36,18 @@
 <main>
 
 <section class="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="blob blob-a"></div>
+    <div class="blob blob-b"></div>
+    <div class="hero-noise"></div>
+  </div>
   <div class="container hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow">Dumela. Welcome to Jong Finance.</p>
-      <h1>Right Loans.<br>Cheap Rates.<br><span class="accent">Everytime.</span></h1>
+      <p class="eyebrow eyebrow-pill">Dumela. Welcome to Jong Finance.</p>
+      <h1>Right Loans.<br>Cheap Rates.<br><span class="accent-grad">Everytime.</span></h1>
       <p class="lede">Botswana's responsible lender for formally employed workers, pensioners, and small business owners. See the whole cost in one box before you sign — that's the ClearCost promise.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#calculator">Estimate my repayment</a>
+        <a class="btn btn-accent" href="#calculator">Estimate my repayment</a>
         <a class="btn btn-whatsapp" id="heroWhatsapp" href="#" target="_blank" rel="noopener">Chat with Dumela on WhatsApp</a>
       </div>
       <ul class="hero-trust">
@@ -50,6 +55,20 @@
         <li><strong>One-Third Rule</strong> — no instalment above ⅓ of your net income</li>
         <li><strong>Jong Care Cover</strong> — free credit life cover on loans above P10,000</li>
       </ul>
+    </div>
+
+    <div class="hero-stage" aria-hidden="true">
+      <div class="stage-ring">
+        <img src="assets/img/logo-icon.png" alt="" class="stage-logo">
+      </div>
+      <div class="approve-card" id="approveCard">
+        <div class="approve-head"><span class="approve-dot"></span><span id="approveTitle">Loan approved</span></div>
+        <strong id="approveAmount">P15,000</strong>
+        <span class="approve-sub" id="approveSub">SOS Loan · in your account within 24h</span>
+      </div>
+      <span class="chip chip-a">RatePromise</span>
+      <span class="chip chip-b">ClearCost</span>
+      <span class="chip chip-c">One-Third Rule</span>
     </div>
 
     <div class="hero-card" id="calculator">
@@ -97,11 +116,15 @@
   </div>
 </section>
 
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marqueeTrack"></div>
+</div>
+
 <section class="strip">
   <div class="container strip-grid">
-    <div class="strip-item"><strong>24h</strong><span>disbursement on SOS loans</span></div>
-    <div class="strip-item"><strong>2h</strong><span>typical SOS decision time</span></div>
-    <div class="strip-item"><strong>P45/mo</strong><span>service fee — that's all</span></div>
+    <div class="strip-item"><strong data-count="24" data-suffix="h">0h</strong><span>disbursement on SOS loans</span></div>
+    <div class="strip-item"><strong data-count="2" data-suffix="h">0h</strong><span>typical SOS decision time</span></div>
+    <div class="strip-item"><strong data-count="45" data-prefix="P" data-suffix="/mo">P0/mo</strong><span>service fee — that's all</span></div>
     <div class="strip-item"><strong>Free</strong><span>early settlement, always</span></div>
   </div>
 </section>
@@ -187,6 +210,7 @@
 
 <section class="section" id="apply">
   <div class="container apply-panel">
+    <div class="apply-blob" aria-hidden="true"></div>
     <div>
       <p class="eyebrow">Dumela Welcome</p>
       <h2>Apply in ten minutes — on WhatsApp, in a branch, or with a field agent</h2>

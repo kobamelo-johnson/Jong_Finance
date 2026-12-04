@@ -65,6 +65,24 @@ const FAQS = [
   ["How do I apply?", "Chat with Dumela on WhatsApp, visit a branch, or meet a field agent. Bring your Omang and bank details; product-specific documents are listed under The Jong Way."]
 ];
 
+const ICONS = {
+  sos: '<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg>',
+  nala: '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 22c0-6 2-10 8-13-1 7-3 11-8 13zm0 0c0-6-2-10-8-13 1 7 3 11 8 13z" fill="currentColor"/><path d="M12 22V8" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>',
+  foundation: '<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M12 3 2 11h3v9h6v-6h2v6h6v-9h3L12 3z"/></svg>',
+  letamo: '<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M9 4h6a2 2 0 0 1 2 2v2h3a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h3V6a2 2 0 0 1 2-2zm0 4h6V6H9v2z"/></svg>',
+  golden: '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
+};
+
+const APPROVALS = [
+  { title: "SOS approved", amount: "P15,000", sub: "In the account within 24h" },
+  { title: "Nala approved", amount: "P100,000", sub: "60 months · RatePromise locked" },
+  { title: "Foundation approved", amount: "P500,000", sub: "Staged tranches, field-agent verified" },
+  { title: "Letamo approved", amount: "P50,000", sub: "Working capital for your business" },
+  { title: "Golden Years approved", amount: "P50,000", sub: "Repaid from pension income" }
+];
+
+const MARQUEE_TERMS = ["Right Loans", "Cheap Rates", "Everytime", "RatePromise", "ClearCost Summary", "One-Third Rule", "Jong Care Cover", "Everytime Repayment Plan", "Dumela Welcome", "The Jong Way"];
+
 const fmtP = new Intl.NumberFormat("en-BW", { style: "currency", currency: "BWP", maximumFractionDigits: 0 });
 const fmtP2 = new Intl.NumberFormat("en-BW", { style: "currency", currency: "BWP", maximumFractionDigits: 2 });
 
@@ -81,6 +99,7 @@ function renderLoans() {
     const card = document.createElement("article");
     card.className = "loan-card";
     card.innerHTML = `
+      <span class="loan-icon">${ICONS[key] || ""}</span>
       <span class="loan-tag">${p.tag}</span>
       <h3>${p.name}</h3>
       <span class="loan-origin">${p.origin}</span>
@@ -205,7 +224,11 @@ function syncCalculator() {
   }
 
   const total = amount + totalInterest;
-  document.getElementById("monthlyOut").textContent = fmtP2.format(monthly);
+  const monthlyEl = document.getElementById("monthlyOut");
+  monthlyEl.textContent = fmtP2.format(monthly);
+  monthlyEl.classList.remove("bump");
+  void monthlyEl.offsetWidth;
+  monthlyEl.classList.add("bump");
   document.getElementById("interestOut").textContent = fmtP.format(totalInterest);
   document.getElementById("totalOut").textContent = fmtP.format(total);
 
@@ -325,10 +348,78 @@ function initChat() {
   });
 }
 
+function renderMarquee() {
+  const track = document.getElementById("marqueeTrack");
+  const half = MARQUEE_TERMS.map(t => `<span>${t}</span>`).join("");
+  track.innerHTML = half + half;
+}
+
+function initApproveCycler() {
+  const card = document.getElementById("approveCard");
+  const title = document.getElementById("approveTitle");
+  const amount = document.getElementById("approveAmount");
+  const sub = document.getElementById("approveSub");
+  let i = 0;
+  setInterval(() => {
+    i = (i + 1) % APPROVALS.length;
+    const a = APPROVALS[i];
+    title.textContent = a.title;
+    amount.textContent = a.amount;
+    sub.textContent = a.sub;
+    card.classList.remove("swap");
+    void card.offsetWidth;
+    card.classList.add("swap");
+  }, 2600);
+}
+
+function initMotion() {
+  const reveals = document.querySelectorAll(
+    ".section .eyebrow, .section h2, .section-lede, .loan-card, .steps li, .docs-card, .rate-card, .fee-card, .care-card, .apply-panel, .faq-item, .strip-item"
+  );
+  reveals.forEach((el, idx) => {
+    el.classList.add("reveal");
+    el.style.transitionDelay = (idx % 4) * 0.07 + "s";
+  });
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add("visible");
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => io.observe(el));
+
+  const counters = document.querySelectorAll("[data-count]");
+  const cio = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      cio.unobserve(el);
+      const target = Number(el.dataset.count);
+      const prefix = el.dataset.prefix || "";
+      const suffix = el.dataset.suffix || "";
+      const start = performance.now();
+      const dur = 1200;
+      function tick(now) {
+        const t = Math.min((now - start) / dur, 1);
+        const eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = prefix + Math.round(target * eased) + suffix;
+        if (t < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(el => cio.observe(el));
+}
+
 setWhatsappLinks();
 renderLoans();
 renderSteps();
 renderRateTable();
 renderFaq();
+renderMarquee();
+initApproveCycler();
+initMotion();
 initCalculator();
 initChat();
