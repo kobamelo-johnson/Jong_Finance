@@ -7,7 +7,7 @@
 <meta name="description" content="Jong Finance is a Botswana-based responsible lender serving formally employed workers, pensioners, and small business owners. Right loans, cheap rates, everytime.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/styles.css">
 <link rel="icon" type="image/png" href="assets/img/logo-icon.png">
 </head>
@@ -41,12 +41,6 @@
 
 <section class="hero">
   <div class="hero-bg" aria-hidden="true">
-    <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="metadata"
-      poster="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=1920&q=70">
-      <source src="https://videos.pexels.com/video-files/3209828/3209828-uhd_2560_1440_25fps.mp4" type="video/mp4">
-      <source src="https://videos.pexels.com/video-files/3209828/3209828-hd_1920_1080_25fps.mp4" type="video/mp4">
-    </video>
-    <div class="hero-overlay"></div>
     <div class="blob blob-a"></div>
     <div class="blob blob-b"></div>
     <div class="hero-noise"></div>
@@ -67,11 +61,19 @@
       </ul>
     </div>
 
-    <div class="hero-stage" aria-hidden="true">
-      <div class="stage-ring">
-        <img src="assets/img/logo-icon.png" alt="" class="stage-logo">
+    <div class="hero-stage">
+      <div class="video-panel">
+        <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="metadata"
+          poster="https://images.pexels.com/videos/5020282/20-25----5020282.jpeg?auto=compress&cs=tinysrgb&w=1600">
+          <source src="https://videos.pexels.com/video-files/5020282/5020282-hd_1920_1080_50fps.mp4" type="video/mp4">
+          <source src="https://videos.pexels.com/video-files/5020282/5020282-hd_1280_720_50fps.mp4" type="video/mp4">
+          <source src="https://videos.pexels.com/video-files/3255275/3255275-hd_1920_1080_25fps.mp4" type="video/mp4">
+          <source src="https://videos.pexels.com/video-files/5981611/5981611-hd_1920_1080_30fps.mp4" type="video/mp4">
+        </video>
+        <div class="video-scrim"></div>
+        <span class="video-badge"><span class="approve-dot"></span>Inside a Jong Finance branch</span>
       </div>
-      <div class="approve-card" id="approveCard">
+      <div class="approve-card" id="approveCard" aria-hidden="true">
         <div class="approve-head"><span class="approve-dot"></span><span id="approveTitle">Loan approved</span></div>
         <strong id="approveAmount">P15,000</strong>
         <span class="approve-sub" id="approveSub">SOS Loan · in your account within 24h</span>
@@ -80,47 +82,53 @@
       <span class="chip chip-b">ClearCost</span>
       <span class="chip chip-c">One-Third Rule</span>
     </div>
+  </div>
 
-    <div class="hero-card" id="calculator">
+  <div class="container calc-band" id="calculator">
+    <div class="hero-card">
       <div class="card calculator">
         <div class="card-head">
           <h2>Loan calculator</h2>
           <p>Slide, pick, and see the whole story in Pula.</p>
         </div>
-        <div class="field">
-          <label for="product">Loan product</label>
-          <select id="product"></select>
-        </div>
-        <div class="field">
-          <label for="tier">Your Jong Score tier</label>
-          <div class="tier-picker" role="radiogroup" aria-label="Jong Score tier">
-            <button type="button" class="tier" data-tier="gold">Gold</button>
-            <button type="button" class="tier active" data-tier="silver">Silver</button>
-            <button type="button" class="tier" data-tier="bronze">Bronze</button>
+        <div class="calc-left">
+          <div class="field">
+            <label for="product">Loan product</label>
+            <select id="product"></select>
+          </div>
+          <div class="field">
+            <label for="tier">Your Jong Score tier</label>
+            <div class="tier-picker" role="radiogroup" aria-label="Jong Score tier">
+              <button type="button" class="tier" data-tier="gold">Gold</button>
+              <button type="button" class="tier active" data-tier="silver">Silver</button>
+              <button type="button" class="tier" data-tier="bronze">Bronze</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="amount">Amount <output id="amountOut" for="amount"></output></label>
+            <input type="range" id="amount" min="1000" max="500000" step="500" value="50000">
+          </div>
+          <div class="field">
+            <label for="term">Term <output id="termOut" for="term"></output></label>
+            <input type="range" id="term" min="1" max="120" step="1" value="36">
+          </div>
+          <div class="field">
+            <label for="income">Net monthly income (for the One-Third Rule check)</label>
+            <input type="number" id="income" min="0" step="100" placeholder="e.g. 8000">
           </div>
         </div>
-        <div class="field">
-          <label for="amount">Amount <output id="amountOut" for="amount"></output></label>
-          <input type="range" id="amount" min="1000" max="500000" step="500" value="50000">
+        <div class="calc-right">
+          <div class="calc-result" id="calcResult">
+            <div class="calc-monthly"><span>Estimated monthly repayment</span><strong id="monthlyOut">—</strong></div>
+            <dl class="calc-breakdown">
+              <div><dt>Rate applied</dt><dd id="rateOut">—</dd></div>
+              <div><dt>Total interest</dt><dd id="interestOut">—</dd></div>
+              <div><dt>Total repayable</dt><dd id="totalOut">—</dd></div>
+            </dl>
+            <p class="calc-note" id="affordNote"></p>
+          </div>
+          <a class="btn btn-primary btn-block" id="calcWhatsapp" href="#" target="_blank" rel="noopener">Start this application on WhatsApp</a>
         </div>
-        <div class="field">
-          <label for="term">Term <output id="termOut" for="term"></output></label>
-          <input type="range" id="term" min="1" max="120" step="1" value="36">
-        </div>
-        <div class="field">
-          <label for="income">Net monthly income (for the One-Third Rule check)</label>
-          <input type="number" id="income" min="0" step="100" placeholder="e.g. 8000">
-        </div>
-        <div class="calc-result" id="calcResult">
-          <div class="calc-monthly"><span>Estimated monthly repayment</span><strong id="monthlyOut">—</strong></div>
-          <dl class="calc-breakdown">
-            <div><dt>Rate applied</dt><dd id="rateOut">—</dd></div>
-            <div><dt>Total interest</dt><dd id="interestOut">—</dd></div>
-            <div><dt>Total repayable</dt><dd id="totalOut">—</dd></div>
-          </dl>
-          <p class="calc-note" id="affordNote"></p>
-        </div>
-        <a class="btn btn-primary btn-block" id="calcWhatsapp" href="#" target="_blank" rel="noopener">Start this application on WhatsApp</a>
       </div>
     </div>
   </div>
@@ -141,17 +149,25 @@
 
 <section class="section" id="loans">
   <div class="container">
-    <p class="eyebrow">The product family</p>
-    <h2>Five loans, each with its own name and its own job</h2>
-    <p class="section-lede">We never sell you the wrong product. Pick the loan that fits the need — if it doesn't fit, we say so and show you what does.</p>
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">01 — The product family</p>
+        <h2>Five loans, each with its own name and its own job</h2>
+      </div>
+      <p class="section-lede">We never sell you the wrong product. Pick the loan that fits the need — if it doesn't fit, we say so and show you what does.</p>
+    </div>
     <div class="loan-grid" id="loanGrid"></div>
   </div>
 </section>
 
 <section class="section section-tint" id="jongway">
   <div class="container">
-    <p class="eyebrow">The Jong Way</p>
-    <h2>From Dumela to Pula in your account, in six steps</h2>
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">02 — The Jong Way</p>
+        <h2>From Dumela to Pula in your account, in six steps</h2>
+      </div>
+    </div>
     <ol class="steps" id="stepsGrid"></ol>
     <div class="docs-card">
       <div class="docs-text">
@@ -168,7 +184,7 @@
 <section class="section" id="score">
   <div class="container score-grid">
     <div>
-      <p class="eyebrow">Jong Score</p>
+      <p class="eyebrow">03 — Jong Score</p>
       <h2>Better score, cheaper rate. Everytime.</h2>
       <p class="section-lede">Your Jong Score is built from your credit bureau history, your repayment record with us, income stability, debt-to-income, and employment tenure. It's reviewed every 6 months, and you upgrade automatically after 12 clean months.</p>
       <a class="btn btn-primary" id="scoreWhatsapp" href="#" target="_blank" rel="noopener">Check what rate I qualify for</a>
@@ -183,8 +199,12 @@
 
 <section class="section section-tint" id="costs">
   <div class="container">
-    <p class="eyebrow">ClearCost standard</p>
-    <h2>Every fee, in plain language, before you sign</h2>
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">04 — ClearCost standard</p>
+        <h2>Every fee, in plain language, before you sign</h2>
+      </div>
+    </div>
     <div class="card fee-card">
       <table class="fee-table">
         <thead><tr><th>Fee</th><th>Amount</th><th>Notes</th></tr></thead>
@@ -227,7 +247,7 @@
   <div class="container apply-panel">
     <div class="apply-blob" aria-hidden="true"></div>
     <div>
-      <p class="eyebrow">Dumela Welcome</p>
+      <p class="eyebrow">05 — Dumela Welcome</p>
       <h2>Apply in ten minutes — on WhatsApp, in a branch, or with a field agent</h2>
       <p class="section-lede">Dumela, our chatbot, runs the same application on WhatsApp as on this site. One form. A soft Jong Score check that never affects your bureau score. A quote with the whole cost in one box.</p>
     </div>
@@ -240,8 +260,12 @@
 
 <section class="section section-tint" id="faq">
   <div class="container">
-    <p class="eyebrow">Straight answers</p>
-    <h2>Questions we hear every week</h2>
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">06 — Straight answers</p>
+        <h2>Questions we hear every week</h2>
+      </div>
+    </div>
     <div class="faq-list" id="faqList"></div>
   </div>
 </section>

@@ -108,17 +108,19 @@ function renderLoans() {
     card.className = "loan-card";
     card.innerHTML = `
       <div class="loan-img"><img src="${IMAGES[key]}" alt="" loading="lazy" onerror="this.remove()"></div>
-      <span class="loan-icon">${ICONS[key] || ""}</span>
-      <span class="loan-tag">${p.tag}</span>
-      <h3>${p.name}</h3>
-      <span class="loan-origin">${p.origin}</span>
-      <dl class="loan-stats">
-        <div><dt>Range</dt><dd>${fmtP.format(p.min)} – ${fmtP.format(p.max)}</dd></div>
-        <div><dt>Term</dt><dd>${p.minTerm} – ${p.maxTerm} months</dd></div>
-        <div><dt>Pricing</dt><dd>${p.flat ? "3.75% – 5.25% flat / month" : "APR 8.5% – 24% by tier"}</dd></div>
-      </dl>
-      <p>${p.blurb}</p>
-      <button class="btn btn-primary" type="button" data-apply="${key}">Apply for ${p.name}</button>`;
+      <div class="loan-body">
+        <span class="loan-icon">${ICONS[key] || ""}</span>
+        <span class="loan-tag">${p.tag}</span>
+        <h3>${p.name}</h3>
+        <span class="loan-origin">${p.origin}</span>
+        <dl class="loan-stats">
+          <div><dt>Range</dt><dd>${fmtP.format(p.min)} – ${fmtP.format(p.max)}</dd></div>
+          <div><dt>Term</dt><dd>${p.minTerm} – ${p.maxTerm} months</dd></div>
+          <div><dt>Pricing</dt><dd>${p.flat ? "3.75% – 5.25% flat / month" : "APR 8.5% – 24% by tier"}</dd></div>
+        </dl>
+        <p>${p.blurb}</p>
+        <button class="btn btn-primary" type="button" data-apply="${key}">Apply for ${p.name}</button>
+      </div>`;
     grid.appendChild(card);
   });
   grid.querySelectorAll("[data-apply]").forEach(btn => {
