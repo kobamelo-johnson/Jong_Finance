@@ -449,8 +449,17 @@ renderLoans();
 renderSteps();
 renderRateTable();
 renderFaq();
+function initMotifs() {
+  document.querySelectorAll(".eyebrow").forEach(el => {
+    if (!el.querySelector(".lines")) {
+      el.insertAdjacentHTML("afterbegin", '<span class="lines" aria-hidden="true"><i></i><i></i><i></i></span>');
+    }
+  });
+}
+
 initTheme();
 initHeroVideo();
+initMotifs();
 renderMarquee();
 initApproveCycler();
 initMotion();
