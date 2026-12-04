@@ -145,7 +145,7 @@ h3 { font-size: 1.25rem; }
 .lede, .section-lede { font-size: 1.125rem; color: var(--muted); }
 
 .section { padding: 7.5rem 0; position: relative; }
-section[id], div[id="calculator"] { scroll-margin-top: 5.5rem; }
+section[id], div[id="calculator"], footer[id] { scroll-margin-top: 6rem; }
 .section-tint { background: var(--surface-2); border-top: 1px solid var(--line); transition: background 0.3s ease; }
 
 .section-head {
@@ -719,9 +719,9 @@ input[type="range"]::-moz-range-thumb {
 .loan-section-sub { color: var(--muted); font-size: 0.9375rem; margin-top: 0.5rem; transition: opacity 0.25s ease; }
 .loan-section-sub.fade, #loanSectionTitle.fade { opacity: 0; }
 #loanSectionTitle { transition: opacity 0.25s ease, color 0.35s ease; color: var(--loan-title, var(--heading)); }
-:root[data-theme="dark"] #loanSectionTitle { color: color-mix(in srgb, var(--loan-title, var(--heading)) 62%, #fff); }
+:root[data-theme="dark"] #loanSectionTitle { color: color-mix(in srgb, var(--loan-title, var(--heading)) 48%, #ffffff); }
 
-.stage-carousel { position: relative; overflow: hidden; padding: 1.5rem 0; }
+.stage-carousel { position: relative; overflow: hidden; padding: 2.25rem 0; }
 .stage-track {
   display: flex;
   gap: 1.5rem;
@@ -778,6 +778,14 @@ input[type="range"]::-moz-range-thumb {
 }
 .loan-card .loan-icon { background: color-mix(in srgb, var(--loan-accent, var(--ink)) 12%, transparent); color: var(--loan-accent, var(--ink)); }
 .loan-card .loan-tag { background: color-mix(in srgb, var(--loan-accent, var(--ink)) 12%, transparent); color: var(--loan-accent, var(--ink)); }
+:root[data-theme="dark"] .loan-card .loan-icon,
+:root[data-theme="dark"] .loan-card .loan-tag {
+  background: color-mix(in srgb, var(--loan-accent, var(--motif-3)) 24%, transparent);
+  color: color-mix(in srgb, var(--loan-accent, var(--motif-3)) 42%, #ffffff);
+}
+:root[data-theme="dark"] .loan-card .loan-img::after { opacity: 0.5; }
+:root[data-theme="dark"] .loan-card::before { background: linear-gradient(90deg, var(--loan-accent, var(--motif-2)), transparent 70%); }
+:root[data-theme="dark"] .stage-dots button.active { background: var(--loan-title, var(--motif-3)); }
 .loan-card::before { background: linear-gradient(90deg, var(--loan-accent, var(--ink)), transparent 70%); }
 .loan-card::before {
   content: "";
