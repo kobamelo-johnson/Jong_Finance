@@ -83,6 +83,14 @@ const APPROVALS = [
 
 const MARQUEE_TERMS = ["Right Loans", "Cheap Rates", "Everytime", "RatePromise", "ClearCost Summary", "One-Third Rule", "Jong Care Cover", "Everytime Repayment Plan", "Dumela Welcome", "The Jong Way"];
 
+const IMAGES = {
+  sos: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=60",
+  nala: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=60",
+  foundation: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=60",
+  letamo: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=60",
+  golden: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=800&q=60"
+};
+
 const fmtP = new Intl.NumberFormat("en-BW", { style: "currency", currency: "BWP", maximumFractionDigits: 0 });
 const fmtP2 = new Intl.NumberFormat("en-BW", { style: "currency", currency: "BWP", maximumFractionDigits: 2 });
 
@@ -99,6 +107,7 @@ function renderLoans() {
     const card = document.createElement("article");
     card.className = "loan-card";
     card.innerHTML = `
+      <div class="loan-img"><img src="${IMAGES[key]}" alt="" loading="lazy" onerror="this.remove()"></div>
       <span class="loan-icon">${ICONS[key] || ""}</span>
       <span class="loan-tag">${p.tag}</span>
       <h3>${p.name}</h3>
@@ -413,11 +422,33 @@ function initMotion() {
   counters.forEach(el => cio.observe(el));
 }
 
+function initTheme() {
+  const root = document.documentElement;
+  const saved = localStorage.getItem("jong-theme");
+  const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  root.dataset.theme = saved || (prefersDark ? "dark" : "light");
+  document.getElementById("themeToggle").addEventListener("click", () => {
+    const next = root.dataset.theme === "dark" ? "light" : "dark";
+    root.dataset.theme = next;
+    localStorage.setItem("jong-theme", next);
+  });
+}
+
+function initHeroVideo() {
+  const video = document.getElementById("heroVideo");
+  if (!video) return;
+  const hide = () => { video.style.display = "none"; };
+  video.querySelectorAll("source").forEach(s => s.addEventListener("error", hide));
+  video.addEventListener("error", hide);
+}
+
 setWhatsappLinks();
 renderLoans();
 renderSteps();
 renderRateTable();
 renderFaq();
+initTheme();
+initHeroVideo();
 renderMarquee();
 initApproveCycler();
 initMotion();
