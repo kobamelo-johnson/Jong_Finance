@@ -11,6 +11,7 @@ try {
   var t = localStorage.getItem("jong-theme");
   if (t !== "dark" && t !== "light") t = "light";
   document.documentElement.dataset.theme = t;
+  document.documentElement.classList.add("js");
 } catch (e) { document.documentElement.dataset.theme = "light"; }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,6 +21,20 @@ try {
 <link rel="icon" type="image/png" href="assets/img/logo-icon.png">
 </head>
 <body>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-inner">
+    <svg class="loader-logo" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M 12 22 Q 20 18 28 16.5 L 30.5 28.5 Q 23.5 30 16.5 33.5 Z" fill="var(--cobalt)"/>
+      <path class="lp-main" d="M 33.5 16 C 64 13 78 36 74 72 C 71 98 59 109 49 107 C 39 105 36 86 44 63 C 48.5 50 55 42 61.5 37 L 64.5 48 C 59 53 54.5 60 51.5 69 C 46.5 84 48.5 94 52 94.5 C 55.5 95 61 87 63 70 C 66 42 54 26 35.5 28 Z" fill="var(--ink)"/>
+      <path class="lp-bar" d="M 79 27 Q 92 24.5 104 24.5 L 104 35.5 Q 93 35.5 82 38 Z" fill="var(--ink)"/>
+      <path class="lp-bar" d="M 83 45 Q 94 43 105 43 L 104.5 54 Q 94.5 54 84.5 56 Z" fill="var(--cobalt)"/>
+    </svg>
+    <div class="loader-word"><span>JONG FINANCE</span></div>
+    <div class="loader-beam"><span id="loaderBar"></span></div>
+    <div class="loader-pct mono" id="loaderPct">0%</div>
+  </div>
+</div>
 
 <div class="film-grain" aria-hidden="true"></div>
 

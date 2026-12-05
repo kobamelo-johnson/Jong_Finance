@@ -666,10 +666,42 @@ function initMobileMenu() {
   }));
 }
 
+function initLoader() {
+  const loader = document.getElementById("loader");
+  if (!loader) return;
+  const bar = document.getElementById("loaderBar");
+  const pct = document.getElementById("loaderPct");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const minDur = reduce ? 300 : 1200;
+  const start = performance.now();
+  let finished = false;
+  function finish() {
+    if (finished) return;
+    finished = true;
+    const wait = Math.max(0, minDur - (performance.now() - start));
+    setTimeout(() => {
+      bar.style.width = "100%";
+      pct.textContent = "100%";
+      loader.classList.add("done");
+      document.body.classList.add("loaded");
+      setTimeout(() => loader.remove(), reduce ? 150 : 750);
+    }, wait);
+  }
+  (function beam() {
+    const t = Math.min((performance.now() - start) / minDur, 1);
+    bar.style.width = (t * 100).toFixed(1) + "%";
+    pct.textContent = Math.round(t * 100) + "%";
+    if (!finished) requestAnimationFrame(beam);
+  })();
+  window.addEventListener("load", finish);
+  setTimeout(finish, 2600);
+}
+
 initTheme();
 initNav();
 initMobileMenu();
 initHeroCard();
+initLoader();
 initMotifs();
 renderMarquee();
 initLoansUI();
