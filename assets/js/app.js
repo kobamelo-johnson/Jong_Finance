@@ -110,7 +110,7 @@ function setWhatsappLinks() {
 }
 
 const LOAN_KEYS = Object.keys(PRODUCTS);
-let activeLoan = 1;
+let activeLoan = 0;
 
 function renderLoans() {
   const track = document.getElementById("loanGrid");
@@ -121,7 +121,7 @@ function renderLoans() {
     card.dataset.key = key;
     card.style.setProperty("--loan-accent", LOAN_ACCENTS[key]);
     card.innerHTML = `
-      <div class="loan-img"><img src="${IMAGES[key]}" alt="" loading="lazy" onerror="this.remove()"></div>
+      <div class="loan-img"><img src="${IMAGES[key]}" alt="" loading="lazy" decoding="async" onerror="this.remove()"></div>
       <div class="loan-body">
         <span class="loan-icon">${ICONS[key] || ""}</span>
         <span class="loan-tag">${p.tag}</span>
@@ -571,8 +571,7 @@ function initMotion() {
 function initTheme() {
   const root = document.documentElement;
   const saved = localStorage.getItem("jong-theme");
-  const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-  root.dataset.theme = saved || (prefersDark ? "dark" : "light");
+  root.dataset.theme = saved === "dark" ? "dark" : "light";
   document.getElementById("themeToggle").addEventListener("click", () => {
     const next = root.dataset.theme === "dark" ? "light" : "dark";
     root.dataset.theme = next;

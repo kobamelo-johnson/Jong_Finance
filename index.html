@@ -2,14 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Jong Finance — Right Loans. Cheap Rates. Everytime.</title>
 <meta name="description" content="Jong Finance is a Botswana-based responsible lender serving formally employed workers, pensioners, and small business owners. Right loans, cheap rates, everytime.">
 <meta name="color-scheme" content="light dark">
 <script>
 try {
   var t = localStorage.getItem("jong-theme");
-  if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  if (t !== "dark" && t !== "light") t = "light";
   document.documentElement.dataset.theme = t;
 } catch (e) { document.documentElement.dataset.theme = "light"; }
 </script>
